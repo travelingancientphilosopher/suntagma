@@ -1,6 +1,6 @@
 # Suntagma
 
-**A grand unified editor and manager for academic writing projects**, built on [Pandoc](https://pandoc.org), [Typst](https://typst.app) and LaTeX.
+**An (humblingly admitted vibe-coded) grand unified editor and manager for academic writing projects** grounded in Markdown-formatted plain text files, built on [Pandoc](https://pandoc.org), [Typst](https://typst.app) and LaTeX.
 
 Suntagma is for scholars who write papers, edit volumes or translate texts, and whose co-authors and publishers work in Word. You write and edit in one window, exchange Word files with everyone else, and keep the text itself in plain files that belong to you.
 
