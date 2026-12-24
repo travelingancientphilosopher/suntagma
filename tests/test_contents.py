@@ -75,6 +75,22 @@ class Filter(unittest.TestCase):
             x = zipfile.ZipFile(d + "/a.docx").read("word/document.xml").decode("utf-8")
         self.assertEqual(re.findall(r'w:pStyle w:val="(TOC\d)"', x), ["TOC1", "TOC2", "TOC1", "TOC1", "TOC1", "TOC1"])
 
+    def test_word_paragraphs_first_and_running(self):
+        """Only the first paragraph after a heading, quote or table is flush; what follows it is Body Text."""
+        md = ("A1.\n\nA2.\n\n::: {#contents}\n:::\n\n# H\n\nB1.\n\nB2.\n\n> Q.\n\nC1.\n\nC2.\n\n- x\n\nD1.\n\nD2.\n\n"
+              "| a |\n|---|\n| 1 |\n\nE1.\n\n<!-- n -->\n\nE2.\n\n## I\n\nF1.\n\n::: {lang=la}\nF2.\n:::\n\nF3.\n")
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["pandoc", "-f", "markdown", "-L", str(FILTER.with_name("first-paragraph.lua")), "-L", str(FILTER), "-t", "docx", "-o", d + "/a.docx"],
+                           input=md, text=True, check=True)
+            x = zipfile.ZipFile(d + "/a.docx").read("word/document.xml").decode("utf-8")
+        got = {}
+        for p in re.findall(r"<w:p>.*?</w:p>", x, re.S):
+            t, s = "".join(re.findall(r"<w:t[^>]*>([^<]*)", p)), re.search(r'w:pStyle w:val="(\w+)"', p)
+            got[t] = s and s.group(1)
+        self.assertEqual({k: got[k + "."] for k in ("A1", "B1", "C1", "E1", "F1")},
+                         {"A1": "FirstParagraph", "B1": "FirstParagraph", "C1": "AfterQuote", "E1": "AfterTable", "F1": "FirstParagraph"})
+        self.assertEqual({got[k + "."] for k in ("A2", "B2", "C2", "D1", "D2", "E2", "F2", "F3")}, {"BodyText"})
+
     def test_a_chapter_of_a_volume_lists_its_own(self):
         md = '# One\n\n::: {#contents scope="chapter"}\n:::\n\n## A\n\n### B\n\n# Two\n\n## C\n'
         self.assertEqual([x[:2] for x in lines(pandoc(md, "-t", "html5"))], [(1, "A"), (2, "B")])

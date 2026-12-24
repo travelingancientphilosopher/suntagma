@@ -214,6 +214,7 @@ def editing() -> str:
         + _only("facing", "<li>In a facing part, click any section to type in it. An introduction, a commentary or another one-language chapter opens for reading: press <b>Edit text</b> (⌥⌘E) to type in it, and <b>Done</b> to lock it again.</li>")
         + "<li>What you type is saved by itself, a moment after you stop.</li>"
         "<li><b>Aa</b> shows the formatting tools: headings, lists, bold, italic, highlight, links, footnotes, citations and tables. A right-click offers the usual ones where you are.</li>"
+        "<li>A new <b>table</b> goes where the cursor is. Click in it for its own small bar. ⌘A twice in a cell selects the whole table, and Delete removes it.</li>"
         "<li><b>Text</b> shows the words as they read; <b>Markdown</b> shows the file itself, for those who prefer it. Dashes typed as <code>--</code> and <code>---</code> show as – and —.</li>"
         "<li>In Markdown, <b>⌘-click</b> (Ctrl-click on Windows and Linux) goes from a comment's yellow words to the comment, from the words quoted in a comment back to the text, and between a footnote's mark and its text. The small arrow at the end of a comment or note goes back too.</li>"
         "<li><b>Focus</b> (⇧⌘F) leaves only the text on the screen; Esc brings the rest back.</li></ul>"

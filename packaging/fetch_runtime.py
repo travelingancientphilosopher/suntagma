@@ -182,7 +182,7 @@ def main() -> None:
     ap.add_argument("--out", default=str(REPO / "desktop" / "runtime"))
     ap.add_argument("--python-version", default=os.environ.get("PYVER", "3.12"))
     ap.add_argument("--make", help="a GNU make to copy into bin/ (the build pipeline runs make)")
-    ap.add_argument("--cache", default=str(Path(tempfile.gettempdir()) / "volume-editor-runtime-cache"))
+    ap.add_argument("--cache", default=str(Path(tempfile.gettempdir()) / "suntagma-runtime-cache"))
     a = ap.parse_args()
     os_, arch = system(), machine()
     out, cache = Path(a.out), Path(a.cache)

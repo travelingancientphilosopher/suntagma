@@ -53,6 +53,7 @@ BIB = """@book{whitfield1984, author = {Whitfield, A. H.}, title = {Plotinus}, d
 
 class Roundtrip:
     body = BODY
+    front = ""          # the paper's own front matter, when not the new project's
 
     @classmethod
     def setUpClass(cls):
@@ -60,6 +61,7 @@ class Roundtrip:
         cls.root = Path(V.create(cls.tmp.name, "RT", "paper")["path"])
         cls.md = cls.root / "paper.md"
         front = re.match(r"---\n.*?\n---\n", cls.md.read_text(encoding="utf-8"), re.S).group(0)
+        front = cls.front or front
         cls.md.write_text(front + "\n" + cls.body, encoding="utf-8")
         (cls.root / "paper-library.bib").write_text(BIB, encoding="utf-8")
         r = subprocess.run(["make", f"ENGINE={E.ENGINE}", "docx-author"], cwd=cls.root, capture_output=True, text=True)
@@ -138,6 +140,25 @@ class SuggestionRoundtrip(Roundtrip, unittest.TestCase):
                              '<w:ins w:id="3" w:author="Anna Smith" w:date="2026-12-01T00:00:00Z"><w:r>'
                              '<w:t xml:space="preserve"> of Rome</w:t></w:r>')
         self.assertEqual(self.back(edit), BODY.replace("city", "town"))
+
+
+@unittest.skipUnless(shutil.which("pandoc") and shutil.which("make"), "needs pandoc and make")
+class OpeningRoundtrip(Roundtrip, unittest.TestCase):
+    """Three authors, two opening paragraphs, a contents list: the title block and the list are not the text's own."""
+    front = ("---\ntitle: An Invented Title\nauthor:\n  - name: Mara Ellison\n    affiliation: Eastbrook College\n"
+             "  - name: Tomas Ferreira-Lund\n    affiliation: Northfield University\n"
+             "  - name: Ida Quill\n    affiliation: Westmere Institute\n---\n")
+    body = ("The first opening paragraph says what the paper is about.\n\nThe second opening paragraph goes on from there.\n\n"
+            "::: {#contents}\n:::\n\n# Early Years\n\nThe first years were spent by the river.\n\nThe later years were spent in the hills.\n\n"
+            "> A quotation of some length about the river and the hills.\n\nWhat follows the quotation explains it.\n\n"
+            "Another paragraph then closes the section.\n")
+
+    def test_untouched(self):
+        self.assertEqual(self.back(), self.body)
+
+    def test_a_change_in_the_second_paragraph(self):
+        for old, new in (("goes on from there", "goes on from here"), ("explains it", "explains this")):
+            self.assertEqual(self.back(lambda s: s.replace(old, new)), self.body.replace(old, new))
 
 
 if __name__ == "__main__":

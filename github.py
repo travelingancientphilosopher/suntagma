@@ -6,7 +6,7 @@ approves, and the app picks up the token. The token is handed to Git's credentia
 same place Git itself reads it from when it syncs; this app keeps no copy.
 
 The OAuth app's Client ID is public (no secret is used in the device flow). It is CLIENT_ID below, or `github_client_id`
-in ~/.config/volume-editor/config.json, or VOLUME_EDITOR_GITHUB_CLIENT_ID.
+in ~/.config/suntagma/config.json, or SUNTAGMA_GITHUB_CLIENT_ID.
 
 Standard library only (urllib).
 """
@@ -31,8 +31,8 @@ _LOCK = threading.Lock()
 
 
 def client_id() -> str:
-    if os.environ.get("VOLUME_EDITOR_GITHUB_CLIENT_ID"):
-        return os.environ["VOLUME_EDITOR_GITHUB_CLIENT_ID"].strip()
+    if os.environ.get("SUNTAGMA_GITHUB_CLIENT_ID"):
+        return os.environ["SUNTAGMA_GITHUB_CLIENT_ID"].strip()
     try:
         import volume as V
         cid = (V.load_cfg().get("github_client_id") or "").strip()

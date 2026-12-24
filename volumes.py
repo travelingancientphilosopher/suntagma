@@ -8,7 +8,7 @@ module lets the app:
     repair   a folder that lacks style/ or a Makefile, from the app's defaults
     freeze   copy the app's scripts into a project, so it builds without the app
     forget   a volume in the list (never deletes any files)
-and draws the Volumes page. The list itself is the same file the command line uses (~/.config/volume-editor/config.json).
+and draws the Volumes page. The list itself is the same file the command line uses (~/.config/suntagma/config.json).
 """
 from __future__ import annotations
 

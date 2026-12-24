@@ -12,8 +12,8 @@ import sys
 
 # The app's name. Every page, window title and commit message the server makes takes it from here. To rename the app, also
 # change what is built without Python: tauri.conf.json (productName, identifier), Cargo.toml and main.rs (APP, APP_ID), and
-# the names in packaging/, make_app.sh, launch.sh and deploy/. NOT to be renamed: ~/.config/volume-editor (settings, venv and
-# the engine link every project's Makefile names) and the "volume-editor" answer of /api/ping.
+# the names in packaging/, make_app.sh, launch.sh and deploy/. The settings folder is named in
+# appfolder.py, main.rs, launch.sh and engine/Makefile; its old name stays as a link (appfolder.py).
 APP = "Suntagma"
 # who the first commit of a new project is by (people.py leaves these out); the second is from when it was "Volume Editor"
 APP_EMAILS = ("suntagma@localhost", "volume-editor@localhost")

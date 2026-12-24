@@ -84,7 +84,10 @@ LOOKS = [
      "tex": r"""\geometry{a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=6cm}
 \usepackage{setspace}\setstretch{1.5}
 \AtBeginDocument{\fontsize{12}{14.5}\selectfont\renewcommand\normalsize{\fontsize{12}{14.5}\selectfont}\raggedright\setlength{\parindent}{1.2em}}
-\usepackage{lineno}\AtBeginDocument{\linenumbers}
+% bidi (for Arabic and Hebrew, loaded by style/preamble.tex) wants lineno before it; this does what it would have done then
+\usepackage{lineno}
+\makeatletter\@ifpackageloaded{bidi}{\InputIfFileExists{lineno-xetex-bidi.def}{}{}\csname @bidi@linenoloaded@true\endcsname}{}\makeatother
+\AtBeginDocument{\linenumbers}
 """,
      "docx": {"font": "Times New Roman", "size": 12, "line": 360, "indent": 0.63, "after": 0, "page": (21.0, 29.7),
               "margins": (2.5, 2.5, 2.5, 6.0)}},
@@ -311,7 +314,7 @@ def preview_cmd(root: Path, cid: str, lid: str) -> tuple[list[str], str]:
     key = preview_key(root, cid, lid)
     rd = d.relative_to(root).as_posix()
     (d / "excerpt.md").write_text(excerpt(P.chapter_file(root, cid).read_text(encoding="utf-8")), encoding="utf-8")
-    src = (root / "style" / "defaults" / "pdf.yaml").read_text(encoding="utf-8")
+    src = TP.page_setup().highlight_filter((root / "style" / "defaults" / "pdf.yaml").read_text(encoding="utf-8"))   # as every build
     if look["tex"]:
         (d / f"{lid}.tex").write_text(tex_text(look), encoding="utf-8")
         src = TP._rewrite(src, "pdf-template", f"{rd}/{lid}.tex", False)

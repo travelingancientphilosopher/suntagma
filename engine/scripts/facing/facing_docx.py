@@ -24,6 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import facing_model as FM  # noqa: E402
 from facing_pdf import FROM, style_file  # noqa: E402
+import horizontal_rule  # noqa: E402  (scripts/export, on the path through facing_pdf)
 
 NOTE_KEY_RE = re.compile(r"\[\^([^\]\s]+)\]")
 
@@ -188,6 +189,7 @@ def build(root: Path, part: str, out: Path, lock_side: str) -> Path:
         raise SystemExit("pandoc failed:\n" + r.stderr)
     if r.stderr.strip():
         print(r.stderr.strip(), file=sys.stderr)
+    horizontal_rule.apply(out)
     finish(out, {"left": 2, "right": 1}.get(lock_side))
     return out
 

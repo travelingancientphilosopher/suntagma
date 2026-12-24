@@ -514,6 +514,11 @@ def make_reference(data: bytes, s: dict) -> bytes:
                     x = _style(x, "FootnoteText", lambda b: _sz(b, round(fz * 2)))
                 if ls:
                     x = _style(x, "Normal", lambda b: _line(b, round(ls * 240)))
+                for name_ in ("AfterQuote", "AfterTable"):       # running text too, but these carry a size and spacing of their own
+                    if sz:
+                        x = _style(x, name_, lambda b: _sz(b, round(sz * 2)))
+                    if ls:
+                        x = _style(x, name_, lambda b: _line(b, round(ls * 240)))
                 x = _body_indent(x)
             d = x.encode("utf-8")
         elif name == "word/document.xml" and (pm or mm):

@@ -19,7 +19,7 @@ MARK = "scripts/common/project.py"
 
 STUB_MAKEFILE = """# Builds for this project come from the Suntagma app (its engine), so a fix to the tools reaches every project.
 # `make help` lists the targets. "Include build tools" in the app replaces this file with a full copy that needs no app.
-ENGINE ?= $(HOME)/.config/volume-editor/engine
+ENGINE ?= $(HOME)/.config/suntagma/engine
 include $(ENGINE)/Makefile
 """
 
@@ -37,7 +37,7 @@ def link_path() -> Path:
 
 
 def ensure_link() -> Path:
-    """~/.config/volume-editor/engine -> this app's engine/ (a path without spaces, for the projects' Makefiles)."""
+    """~/.config/suntagma/engine -> this app's engine/ (a path without spaces, for the projects' Makefiles)."""
     lp = link_path()
     if os.name == "nt":
         return _ensure_junction(lp)

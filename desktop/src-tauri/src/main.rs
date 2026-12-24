@@ -6,8 +6,8 @@
 //! workspace page offers (`window.__menu(cmd, arg)`, see shell.py). Quitting, or closing a window, first lets the
 //! pages save what was typed last (`window.__flush()`), then stops the server.
 //!
-//! Which Python runs the server: $VOLUME_EDITOR_PYTHON, else the Python bundled in the app's resources
-//! (python/bin/python3, or python/python.exe on Windows), else ~/.config/volume-editor/python (the app-wide venv
+//! Which Python runs the server: $SUNTAGMA_PYTHON, else the Python bundled in the app's resources
+//! (python/bin/python3, or python/python.exe on Windows), else ~/.config/suntagma/python (the app-wide venv
 //! launcher.sh sets up), else python3.
 //!
 //! The same code builds for macOS, Windows and Linux. The Mac gets the window with no title strip (the buttons sit
@@ -33,7 +33,7 @@ const APP: &str = "Suntagma";
 const APP_ID: &str = "info.jonathangreig.suntagma";
 
 /// The volumes that have a window, in the order they were opened: (window label, volume name). Saved at quit, so the
-/// next start opens them again (~/.config/volume-editor/desktop.json).
+/// next start opens them again (~/.config/suntagma/desktop.json).
 struct Open(Mutex<Vec<(String, String)>>);
 
 /// Each volume window's size in points, kept here rather than by the window-state plugin: the plugin keeps
@@ -117,7 +117,7 @@ struct Server {
 }
 
 /// The user's home folder. Windows has no HOME (unless Git's shell set one): USERPROFILE is the same place, and it is
-/// where Python's `Path.home()` looks, so the app and its server agree on ~/.config/volume-editor.
+/// where Python's `Path.home()` looks, so the app and its server agree on ~/.config/suntagma.
 fn home() -> PathBuf {
     #[cfg(windows)]
     let var = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME"));
@@ -126,11 +126,20 @@ fn home() -> PathBuf {
     var.map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/"))
 }
 
+/// The settings folder. Until December 2026 it was ~/.config/volume-editor; the server renames it when it starts and leaves
+/// a link under the old name (appfolder.py, which looks in the same order).
 fn config_dir() -> PathBuf {
-    home().join(".config").join("volume-editor")
+    let base = home().join(".config");
+    let (new, old) = (base.join("suntagma"), base.join("volume-editor"));
+    let has = |d: &PathBuf| d.join("config.json").exists();
+    if has(&old) && !has(&new) || old.exists() && !new.exists() {
+        old
+    } else {
+        new
+    }
 }
 
-/// The volumes the app knows, as (name, path), from ~/.config/volume-editor/config.json.
+/// The volumes the app knows, as (name, path), from ~/.config/suntagma/config.json.
 fn volumes() -> Vec<(String, String)> {
     let p = std::env::var_os("VOLUME_APP_CONFIG").map(PathBuf::from).unwrap_or_else(|| config_dir().join("config.json"));
     let Ok(text) = std::fs::read_to_string(p) else { return vec![] };
@@ -222,7 +231,7 @@ fn app_dir(app: &AppHandle) -> PathBuf {
 }
 
 fn python(app: &AppHandle) -> PathBuf {
-    if let Some(p) = std::env::var_os("VOLUME_EDITOR_PYTHON") {
+    if let Some(p) = std::env::var_os("SUNTAGMA_PYTHON") {
         return PathBuf::from(p);
     }
     if let Ok(res) = app.path().resource_dir() {
@@ -310,7 +319,7 @@ fn start_server(app: &AppHandle) -> Server {
     cmd.arg(dir.join("server.py"))
         .args(["--port", &port.to_string(), "--no-browser"])
         .current_dir(&dir)
-        .env("VOLUME_EDITOR_DESKTOP", "tauri")
+        .env("SUNTAGMA_DESKTOP", "tauri")
         .env("PYTHONUTF8", "1")
         .stdin(Stdio::null());
     if let Ok(p) = std::env::join_paths(&full) {
@@ -321,7 +330,7 @@ fn start_server(app: &AppHandle) -> Server {
         cmd.env("PYTHONPYCACHEPREFIX", c.join("python"));
     }
     if std::env::var_os("HOME").is_none() {
-        // the Makefiles say $(HOME)/.config/volume-editor/...; Windows sets no HOME by itself
+        // the Makefiles say $(HOME)/.config/suntagma/...; Windows sets no HOME by itself
         cmd.env("HOME", home());
     }
     #[cfg(windows)]
@@ -1109,7 +1118,7 @@ fn plain_typing() {
 }
 
 /// Until December 2026 the app was "Volume Editor": where its windows stood is copied over once, before the plugin reads it.
-/// (Everything else the app remembers is in ~/.config/volume-editor, which kept its name.)
+/// (Everything else the app remembers is in ~/.config/suntagma: see config_dir.)
 fn windows_from_old_name() {
     #[cfg(target_os = "macos")]
     {

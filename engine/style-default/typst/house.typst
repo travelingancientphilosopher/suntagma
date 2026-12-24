@@ -26,7 +26,7 @@
 // the chapter's title block and the parts the filters mark (style/filters/typst-house.lua). The sizes and the space
 // above and below are those of style/preamble.tex and chapter-header.lua, so both PDFs open alike.
 // between the opening and the text: Typst drops a paragraph's own distance after a v(), so it is put back here
-#let ve-text() = block(height: 0pt, above: 0pt, below: lead)
+#let ve-text(air: 0pt) = block(height: 0pt, above: 0pt, below: lead + air)
 #let opening(above, size, pitch, after: 0pt, ..look, body) = {   // one centered line (or more), pitch = line to line
   block(width: 100%, above: above + pitch - size, below: 0pt, align(center, {
     set par(leading: pitch - size, spacing: pitch - size, first-line-indent: 0pt, justify: false)

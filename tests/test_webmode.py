@@ -157,7 +157,7 @@ class Live(VolumeCase):
         code, _, hd = self.req("/api/ping", headers={"Authorization": "Basic " + base64.b64encode(b"ann:wrong-password").decode()}, auth=False)
         self.assertEqual(code, 401)
         self.assertIn("Basic", hd["WWW-Authenticate"])
-        self.assertEqual(json.loads(self.req("/api/ping")[1])["app"], "volume-editor")
+        self.assertEqual(json.loads(self.req("/api/ping")[1])["app"], "suntagma")
         self.assertEqual(json.loads(self.req("/webmode/whoami")[1])["user"], "ann")
 
     def test_hosts(self):

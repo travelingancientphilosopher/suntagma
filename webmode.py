@@ -52,6 +52,7 @@ from urllib.parse import parse_qs, quote, urlparse
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import appfolder as AF  # noqa: E402
 import who as WHO  # noqa: E402
 
 ITERATIONS = 240_000
@@ -810,6 +811,7 @@ class Server(ThreadingHTTPServer):
 
 
 def serve(bind: str, port: int, root: str | None = None) -> None:
+    AF.move()
     os.environ["VE_WEB"] = "1"                         # wording.py and anything else that asks where it runs
     if not shutil.which("typst"):                      # a test run on the Mac: the Typst fetched for the Mac app
         for d in (HERE / "desktop" / "src-tauri" / "target" / "release" / "bin", Path(f"/Applications/{WD.APP}.app/Contents/Resources/bin")):

@@ -2,7 +2,7 @@
 citation can be taken from. Inserting a citation searches the project's own bibliography first and then these; picking
 an entry from a library copies it into the project's .bib, so the project stays complete on its own.
 
-Two lists, both on this computer only (the paths are this computer's), in ~/.config/volume-editor/libraries.json:
+Two lists, both on this computer only (the paths are this computer's), in ~/.config/suntagma/libraries.json:
   every project   e.g. your Zotero library export
   this project    extra files for one paper or volume
 The MASTERBIB of a project's local.mk (the command-line setting) counts as one of this project's.
@@ -16,9 +16,10 @@ import json
 import re
 from pathlib import Path
 
+import appfolder as AF  # noqa: E402
 import who as WHO  # noqa: E402
 
-FILE = Path.home() / ".config" / "volume-editor" / "libraries.json"
+FILE = AF.folder() / "libraries.json"
 _ENTRY = re.compile(r"@(\w+)\s*\{\s*([^,\s]+)\s*,", re.S)
 _PARSED: dict[str, tuple[float, list[dict]]] = {}
 

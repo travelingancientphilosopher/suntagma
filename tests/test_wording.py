@@ -45,24 +45,6 @@ class Name(unittest.TestCase):
         self.assertIn(f'const APP_ID: &str = "{conf["identifier"]}";', rs)
         self.assertIn(f"/{WD.APP}.app", (app / "packaging/build_mac.sh").read_text(encoding="utf-8"))
 
-    def test_settings_stay_where_they_were(self):
-        import os
-        import subprocess
-        import sys
-        import tempfile
-        from pathlib import Path
-        import engine
-        env = {k: v for k, v in os.environ.items() if k not in ("VOLUME_APP_CONFIG", "VE_PEOPLE_DIR")}      # as the app starts, not as the tests do
-        ask = "import volume,prefs,libraries,json; print(json.dumps([volume.load_cfg()['default'], str(prefs.FILE.parent), str(libraries.FILE.parent)]))"
-        with tempfile.TemporaryDirectory() as t:
-            old = Path(t) / ".config" / "volume-editor"                       # projects' Makefiles name this folder
-            old.mkdir(parents=True)
-            (old / "config.json").write_text('{"volumes": [], "default": "mine"}', encoding="utf-8")
-            r = subprocess.run([sys.executable, "-W", "ignore", "-c", ask], cwd=Path(WD.__file__).resolve().parent, env=dict(env, HOME=t, USERPROFILE=t), capture_output=True, text=True)
-            import json
-            self.assertEqual(json.loads(r.stdout), ["mine", str(old), str(old)], r.stderr)
-        self.assertIn(".config/volume-editor/engine", engine.STUB_MAKEFILE)
-
     def test_first_commits_under_the_old_name_are_nobody(self):
         import subprocess
         import tempfile

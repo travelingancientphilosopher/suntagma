@@ -9,7 +9,9 @@ SHELL := /bin/bash
 
 # Where the scripts are. A project normally has none of its own and uses the app's engine (ENGINE, a link the app
 # keeps up to date); a project with its own scripts/ (an older volume, or one whose tools were frozen) uses those.
-ENGINE ?= $(HOME)/.config/volume-editor/engine
+# The app's settings folder; volume-editor is its name from before December 2026.
+APP_FOLDER := $(firstword $(wildcard $(HOME)/.config/suntagma $(HOME)/.config/volume-editor) $(HOME)/.config/suntagma)
+ENGINE ?= $(APP_FOLDER)/engine
 # on Windows the app passes C:\Users\...; bash in the recipes needs forward slashes
 override ENGINE := $(subst \,/,$(ENGINE))
 TOOLS ?= $(if $(wildcard scripts/common/project.py),.,$(ENGINE))
@@ -17,10 +19,10 @@ export VOLUME_ROOT ?= $(CURDIR)
 # Where the chapter files are (project.yaml `chapters:`): chapters/ in a volume, the folder itself in a paper.
 CHAPTERS_DIR ?= $(or $(shell VOLUME_ROOT="$(CURDIR)" python3 "$(TOOLS)/scripts/common/project.py" --chapters-dir 2>/dev/null | tail -1),chapters)
 
-# A project without a .venv of its own uses the app's (~/.config/volume-editor/venv, made by the app's launcher).
+# A project without a .venv of its own uses the app's (~/.config/suntagma/venv, made by the app's launcher).
 ifeq ($(wildcard .venv/bin/python3),)
-ifneq ($(wildcard $(HOME)/.config/volume-editor/venv/bin/python3),)
-export PATH := $(HOME)/.config/volume-editor/venv/bin:$(PATH)
+ifneq ($(wildcard $(APP_FOLDER)/venv/bin/python3),)
+export PATH := $(APP_FOLDER)/venv/bin:$(PATH)
 endif
 endif
 

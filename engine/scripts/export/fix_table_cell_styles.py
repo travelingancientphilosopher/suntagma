@@ -161,6 +161,15 @@ def main():
     except Exception as exc:  # noqa: BLE001
         print(f"{args.docx}: acknowledgments footnote skipped ({exc})", file=sys.stderr)
 
+    # ...and horizontal rules into plain thin lines (horizontal_rule.py).
+    try:
+        import horizontal_rule
+        n = horizontal_rule.apply(args.docx)
+        if n:
+            print(f"{args.docx}: {n} horizontal rule(s) redrawn", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001
+        print(f"{args.docx}: horizontal rules skipped ({exc})", file=sys.stderr)
+
     # ...and the running head (author: title) on every page after the first (running_head.py).
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))

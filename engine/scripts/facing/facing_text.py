@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import facing_model as FM  # noqa: E402
 from facing_docx import finish, prefix_notes  # noqa: E402
 from facing_pdf import ENGINE_STYLE, FROM, PS, cited_keys, pick_part, style_file  # noqa: E402
+import horizontal_rule  # noqa: E402  (scripts/export, on the path through facing_pdf)
 
 HERE = Path(__file__).resolve().parent
 ARRANGE = ("left", "right", "sections", "table")
@@ -270,6 +271,8 @@ def build(root: Path, a: argparse.Namespace) -> Path:
         raise SystemExit("pandoc failed:\n" + r.stderr)
     if r.stderr.strip():
         print(r.stderr.strip(), file=sys.stderr)
+    if a.to == "docx":
+        horizontal_rule.apply(a.out)
     if a.to == "docx" and a.arrange == "table":
         finish(a.out, None)
     return a.out

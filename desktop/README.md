@@ -8,7 +8,7 @@ workspace page offers (`window.__menu`, in `shell.py`). Quitting stops the serve
 Build (needs Rust: `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`, then `cargo install tauri-cli --version "^2"`):
 
     cd desktop/src-tauri
-    cargo tauri dev                 # a window on the working copy (uses ~/.config/volume-editor/python)
+    cargo tauri dev                 # a window on the working copy (uses ~/.config/suntagma/python)
     cargo tauri build               # the small app, for this Mac only: it uses the Python and pandoc installed here
     bash packaging/build_mac.sh     # (from the repository's top) the app for anyone's Mac, with everything inside
 
@@ -46,7 +46,7 @@ Differences from the Mac:
   `"mac"`, `"windows"` or `"linux"`);
 - Windows needs **Git for Windows** installed: the app uses its `bash` and coreutils for the build pipeline (the
   Makefile is written for bash), and its Credential Manager for GitHub sign-in;
-- the engine link `~/.config/volume-editor/engine` is a directory junction on Windows (a symbolic link would need
+- the engine link `~/.config/suntagma/engine` is a directory junction on Windows (a symbolic link would need
   Developer Mode);
 - not signed: Windows SmartScreen asks once (More info, Run anyway); the AppImage needs `chmod +x`.
 - Not yet done off the Mac: the Setup page's TinyTeX and Vale installers, and the server's own folder picker

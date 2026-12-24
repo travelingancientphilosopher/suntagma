@@ -122,9 +122,31 @@ end
 
 local function line(h)
   local t = pandoc.Inlines({})
-  if h.num then t:extend({ pandoc.Str(h.num .. (h.num:find("%.") and "" or ".")), pandoc.Space() }) end
+  if h.num then
+    local dot = h.num:find("%.") and "" or "."
+    -- Typst reads "1. " at the start of a line as a list of its own
+    t:extend({ dot ~= "" and FORMAT == "typst" and pandoc.RawInline("typst", h.num .. "\\.") or pandoc.Str(h.num .. dot), pandoc.Space() })
+  end
   t:extend(h.words)
   return h.id ~= "" and pandoc.Inlines({ pandoc.Link(t, "#" .. h.id) }) or t
+end
+
+-- the PDF's list, as the Word styles TOC 1, TOC 2 ... have it: from the margin, 0.8cm further in for each level, single-spaced,
+-- the same small space between all the lines
+local LATEX_LIST = [[\begingroup\makeatletter\def\baselinestretch{1}\selectfont
+\def\@listi{\leftmargin=0pt\topsep=8pt\partopsep=0pt\parsep=0pt\itemsep=3pt}\let\@listI\@listi
+\def\@listii{\leftmargin=0.8cm\topsep=3pt\partopsep=0pt\parsep=0pt\itemsep=3pt}\let\@listiii\@listii\let\@listiv\@listii
+\def\tightlist{\itemsep=3pt\parskip=0pt}\makeatother
+\renewcommand{\labelitemi}{}\renewcommand{\labelitemii}{}\renewcommand{\labelitemiii}{}\renewcommand{\labelitemiv}{}]]
+local TYPST_LIST = [=[#pad(y: 8pt)[#set par(leading: 0.22em + 3pt, spacing: 0.22em + 3pt, justify: false)
+#set list(marker: none, body-indent: 0pt, indent: 0pt)
+#show list: it => { set list(indent: 0.8cm); it }]=]
+
+-- Word: the space above and below the list, as a paragraph 1pt high (as under the authors' names, chapter-header.lua), so
+-- that the styles TOC 1, TOC 2 ... can have the same small space between all the lines
+local function docx_gap(after)
+  return pandoc.RawBlock("openxml", '<w:p><w:pPr><w:spacing w:before="0" w:after="' .. after .. '" w:line="20" w:lineRule="exact"/>'
+    .. '<w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr></w:p>')
 end
 
 -- entries { level, inlines } as nested lists
@@ -173,18 +195,20 @@ local function fill(div, heads)
   div.content = above
   if #rows == 0 then return div end
   if IS_DOCX then
+    div.content:insert(docx_gap(140))
     for _, r in ipairs(rows) do
       div.content:insert(pandoc.Div({ pandoc.Para(r.text) }, pandoc.Attr("", {}, { { "custom-style", "TOC " .. r.level } })))
     end
+    div.content:insert(docx_gap(80))
     return div
   end
   local list = nest(rows, 1, 1)
   if FORMAT == "latex" then
-    div.content:insert(pandoc.RawBlock("latex", "\\begingroup\\renewcommand{\\labelitemi}{}\\renewcommand{\\labelitemii}{}\\renewcommand{\\labelitemiii}{}"))
+    div.content:insert(pandoc.RawBlock("latex", LATEX_LIST))
     div.content:insert(list)
     div.content:insert(pandoc.RawBlock("latex", "\\endgroup"))
   elseif FORMAT == "typst" then
-    div.content:insert(pandoc.RawBlock("typst", "#pad(y: 0.7em)[#set list(marker: [], body-indent: 0pt, indent: 1em)"))
+    div.content:insert(pandoc.RawBlock("typst", TYPST_LIST))
     div.content:insert(list)
     div.content:insert(pandoc.RawBlock("typst", "]"))
   else

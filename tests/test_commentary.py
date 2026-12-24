@@ -155,6 +155,16 @@ class Pages(unittest.TestCase):
         for k in ("function parse", "function serialize", "Row below", "Column to the right", "First row is a header", "Edit as Markdown"):
             self.assertIn(k, js)
 
+    def test_tables_at_the_cursor_and_undo(self):
+        import writer as WR
+        js = (APP / "tabled.js").read_text(encoding="utf-8")
+        for k in ("Select the whole table", "Delete the table", "function select()", "goTo(old)"):
+            self.assertIn(k, js)
+        for k in ("function tableAt(md)", "function caretKeep()", "function tableCut(w)", "function tablePaste(e)", "function histAway(e)", "md:ns.map(mdNow)"):
+            self.assertIn(k, WR.PAGE)
+        body = WR.PAGE.split("function table(){", 1)[1].split("</script>", 1)[0]
+        self.assertNotIn("load())", body)            # reading the page again would empty the undo history
+
 
 JSC = Path("/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc")
 

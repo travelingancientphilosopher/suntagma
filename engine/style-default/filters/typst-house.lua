@@ -46,6 +46,7 @@ local function names_once(doc)
     if lines[i]:sub(1, #name) ~= name then return nil end
   end
   doc.meta.author = nil
+  if doc.meta.title then table.insert(doc.blocks, 1, pandoc.RawBlock("typst", "#v(8pt)")) end      -- as far from the title as one name is
   return doc
 end
 
@@ -53,12 +54,18 @@ end
 local OPENING = { affilline = true, affillinemid = true, chaptermeta = true, abstractbox = true }
 local function text_begins(doc)
   local last = 0
+  local bare = true                       -- the names (or the title) stand right above the text: some air, as in chapter-header.lua
   for i, b in ipairs(doc.blocks) do
     if b.t == "Div" then
-      for _, c in ipairs(b.classes) do if OPENING[c] then last = i end end
+      for _, c in ipairs(b.classes) do
+        if OPENING[c] then last = i end
+        if c == "chaptermeta" or c == "abstractbox" or c == "provisionalbox" then bare = false end
+      end
     end
   end
-  if last > 0 or doc.meta.title then table.insert(doc.blocks, last + 1, pandoc.RawBlock("typst", "#ve-text()")) end
+  if last > 0 or doc.meta.title then
+    table.insert(doc.blocks, last + 1, pandoc.RawBlock("typst", bare and "#ve-text(air: 12pt)" or "#ve-text()"))
+  end
   return doc
 end
 

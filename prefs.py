@@ -1,6 +1,6 @@
 """prefs.py --- settings for the whole app on this computer, not one project: who you are, and where new projects go.
 
-Kept in ~/.config/volume-editor/prefs.json. Used when a paper or volume is made (New, or "Set up this folder"):
+Kept in ~/.config/suntagma/prefs.json. Used when a paper or volume is made (New, or "Set up this folder"):
 the paper's first author (name, affiliation, email, ORCID), a volume's first editor, the Git name and email of a new
 history, and the folder the New window suggests. Shown at the top of Settings (⌘,).
 
@@ -13,9 +13,10 @@ import re
 import subprocess
 from pathlib import Path
 
+import appfolder as AF
 import who as WHO
 
-FILE = Path.home() / ".config" / "volume-editor" / "prefs.json"
+FILE = AF.folder() / "prefs.json"
 AUTHOR = ("name", "affiliation", "email", "orcid")
 DEFAULTS = {"name": "", "affiliation": "", "email": "", "orcid": "", "parent": "~/Documents/Volumes"}
 

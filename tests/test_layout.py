@@ -25,6 +25,17 @@ class Layout(VolumeCase):
         with self.assertRaises(ValueError):
             LY.command(self.root, "01-first", "odt", "press", False, "", False)
 
+    def test_references(self):
+        d = self.root / "style" / "defaults"
+        d.mkdir(parents=True, exist_ok=True)
+        if not (d / "pdf.yaml").exists():
+            (d / "pdf.yaml").write_text("to: pdf\n", encoding="utf-8")
+        for bib, says in (("one", "references in one list"), ("none", "no bibliography")):
+            cmd, _, title = LY.command(self.root, "01-first", "pdf", "press", False, "", False, bib=bib)
+            self.assertIn(f"PDF ({says})", title)
+            # without it, citeproc puts the list at the end of a text that has no place for it
+            self.assertEqual("suppress-bibliography=true" in cmd, bib == "none")
+
     def test_the_whole_volume_for_the_press_has_no_comments(self):
         from unittest import mock
         started = []

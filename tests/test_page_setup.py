@@ -109,6 +109,36 @@ class Settings(unittest.TestCase):
             self.assertEqual(head(to, "ve-running-head=own", "ve-running-head-text=Draft 2"), "Draft 2")
         self.assertIsNone(head("typst", "ve-running-head=none"))
 
+    @unittest.skipUnless(shutil.which("pandoc"), "pandoc")
+    def test_opening_with_several_authors(self):
+        flt = APP / "engine" / "style-default" / "filters"
+        people = [("Mara Ellison", "Eastbrook College"), ("Tomas Ferreira-Lund", "Northfield University"), ("Ida Quill", "Westmere Institute")]
+
+        def tex(front, to="latex"):
+            names = ["chapter-header", "centered", "first-paragraph"] + (["typst-house"] if to == "typst" else [])
+            return subprocess.run(["pandoc", "-s", "-t", to, *[x for n in names for x in ("-L", str(flt / (n + ".lua")))]],
+                                  input=f"---\ntitle: T\n{front}---\n\nBody.\n", capture_output=True, text=True, check=True).stdout
+        who = lambda n: "author:\n" + "".join(f"  - name: {a}\n    affiliation: {b}\n" for a, b in people[:n])  # noqa: E731
+        for n in (2, 3):                                                             # every line in the same size, the last one closes them
+            t = tex(who(n))
+            self.assertEqual((t.count("\\begin{affillinemid}"), t.count("\\begin{affilline}")), (n - 1, 1))
+            self.assertNotIn("centeredpar", t)
+        self.assertRegex(tex(who(2)), r"\\end\{affilline\}\s+\\vspace\{12pt\}\s+\\noindent Body")   # some air above the text
+        self.assertNotIn("\\vspace{12pt}", tex(who(2) + "abstract: A.\n"))
+        self.assertIn("#ve-text(air: 12pt)", tex(who(2), "typst"))
+        self.assertIn("#ve-text()", tex(who(2) + "abstract: A.\n", "typst"))
+        one = tex("author: Mara Ellison\n")                                          # a name as it stands, not in a list
+        self.assertIn("\\chaprunhead}{Ellison: T}", one)
+        self.assertIn("\\selectfont Mara Ellison\\par", one)
+
+    def test_text_after_a_quote_has_the_size_of_the_rest(self):
+        ref = APP / "engine" / "style-default" / "reference.docx"
+        x = zipfile.ZipFile(io.BytesIO(PS.make_reference(ref.read_bytes(), {"size": "11pt", "line-spacing": "1.15"}))).read("word/styles.xml").decode()
+        for s in ("Normal", "AfterQuote", "AfterTable"):
+            b = re.search(rf'<w:style [^>]*w:styleId="{s}".*?</w:style>', x, re.S).group(0)
+            self.assertIn('<w:sz w:val="22"/>', b)
+            self.assertIn('w:line="276"', b)
+
     def test_pdf_lines(self):
         t = PS.pdf_tex({"paper": "royal", "font": "EB Garamond", "size": "11.5pt", "footnote-size": "9pt", "line-spacing": "1.5"})
         self.assertIn("paperwidth=156mm,paperheight=234mm", t)

@@ -24,14 +24,14 @@ app, by design: **Git** (macOS offers to install it) and, for PDF output only, *
 Vale and LanguageTool are optional (Setup page → Install, needs Homebrew).
 
 The app is signed ad hoc. It opens without fuss on the Mac that built it; on another Mac the first start needs
-right-click → Open. For no warning at all you need a paid Apple Developer ID; see the comments in `build_app.sh`
+System Settings > Privacy & Security > Open Anyway (on macOS 14 or earlier, right-click → Open). For no warning at all you need a paid Apple Developer ID; see the comments in `build_app.sh`
 (`CODESIGN_ID`, `NOTARY_PROFILE`).
 
 ## Versions and updates
 
 The version is the one line in `VERSION`. The app checks for a newer one once a day (Setup → Updates):
 - an app folder that is a Git checkout with a remote: `git fetch`, then **Update now** does `git pull --ff-only`;
-- the double-click app: set `"update_url"` in `~/.config/volume-editor/config.json` to a GitHub "latest release" address
+- the double-click app: set `"update_url"` in `~/.config/suntagma/config.json` to a GitHub "latest release" address
   (`https://api.github.com/repos/OWNER/REPO/releases/latest`) or to a small JSON file `{"version": "0.2.0", "url": "...", "notes": "..."}`.
 
 To release: change `VERSION`, build the `.dmg` for both chips (`ARCH=x86_64 ...` for Intel), attach them to a GitHub release
@@ -45,7 +45,7 @@ into the app's executable. It starts the Python server inside the app and shows 
 so there is one Dock icon and no Python icon. It also adds:
 
 - **File > Open Folder...** (and dropping a folder on the Dock icon): opens another volume or paper, registers it in the list
-  (`~/.config/volume-editor/config.json`) and makes it current. The same list is behind **Volumes** in the sidebar menu.
+  (`~/.config/suntagma/config.json`) and makes it current. The same list is behind **Volumes** in the sidebar menu.
 - native handling of confirm boxes, file pickers (Import) and downloads (Export saves to Downloads and shows the file in Finder)
 - the server stops when the window closes; the Quit button inside the editor closes the app.
 

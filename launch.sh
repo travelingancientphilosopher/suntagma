@@ -18,8 +18,12 @@ export PATH
 
 ok_python() { "$1" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' 2>/dev/null; }
 
+# the app's settings folder; from before the change of name it is still under the old one (appfolder.py moves it below)
+CONF="$HOME/.config/suntagma"
+[ ! -e "$CONF" ] && [ -d "$HOME/.config/volume-editor" ] && CONF="$HOME/.config/volume-editor"
+
 PY=""
-for c in "$VOLUME_PYTHON" "$APPDIR/../.venv/bin/python3" "$HOME/.config/volume-editor/python" \
+for c in "$VOLUME_PYTHON" "$APPDIR/../.venv/bin/python3" "$CONF/python" \
          /opt/homebrew/bin/python3 /usr/local/bin/python3 "$(command -v python3)"; do
   [ -n "$c" ] && [ -x "$c" ] && ok_python "$c" && { PY="$c"; break; }
 done
@@ -33,10 +37,14 @@ if [ -z "$PY" ]; then
   exit 1
 fi
 
+"$PY" "$APPDIR/appfolder.py"
+[ -d "$HOME/.config/suntagma" ] && CONF="$HOME/.config/suntagma"
+case "$PY" in "$HOME/.config/volume-editor/"*) [ -x "$CONF/python" ] && PY="$CONF/python";; esac
+
 # The scripts need a few packages (PyYAML, bibtexparser, ...). Homebrew's and the system's Python refuse `pip install`
 # (PEP 668), so the app keeps its own virtualenv, made once from the Python found above, shared by every project:
-# ~/.config/volume-editor/venv, with ~/.config/volume-editor/python starting it (looked for first next time).
-APPVENV="$HOME/.config/volume-editor/venv"
+# ~/.config/suntagma/venv, with ~/.config/suntagma/python starting it (looked for first next time).
+APPVENV="$CONF/venv"
 if ! "$PY" -c 'import yaml, bibtexparser' 2>/dev/null; then
   if [ ! -x "$APPVENV/bin/python3" ]; then
     echo "setting up the app's Python packages in $APPVENV (once; needs the internet)"
@@ -45,9 +53,9 @@ if ! "$PY" -c 'import yaml, bibtexparser' 2>/dev/null; then
   fi
   if [ -x "$APPVENV/bin/python3" ]; then
     # a small script, not a symlink: Python finds its venv only when started by the venv's own path
-    rm -f "$HOME/.config/volume-editor/python"
-    printf '#!/bin/sh\nexec "%s" "$@"\n' "$APPVENV/bin/python3" > "$HOME/.config/volume-editor/python"
-    chmod +x "$HOME/.config/volume-editor/python"
+    rm -f "$CONF/python"
+    printf '#!/bin/sh\nexec "%s" "$@"\n' "$APPVENV/bin/python3" > "$CONF/python"
+    chmod +x "$CONF/python"
     PY="$APPVENV/bin/python3"
   fi
 fi

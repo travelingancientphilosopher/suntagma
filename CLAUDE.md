@@ -17,8 +17,9 @@ editing the volume's chapters.
 
 - The app is called **Suntagma** (Dec 24 2026; before that "Volume Editor"). Python takes the name from `wording.APP`; the
   comment there lists what is built without Python and has the name of its own. "Volume editor" as a person's role stays.
-- Kept under the old name on purpose: `~/.config/volume-editor` (settings, venv, and the engine link every project's
-  Makefile names), the `VOLUME_EDITOR_*` variables, the `/api/ping` answer, this folder and the GitHub repository.
+- The settings folder is `~/.config/suntagma`. `appfolder.py` renames `~/.config/volume-editor` to it once, when the app starts, and
+  leaves a link under the old name: older projects' Makefiles, frozen tools and Git histories kept outside a cloud folder name
+  it. Never edit the projects for this, and never remove the link. `appfolder.folder()` is the only place Python takes the path from.
 - Bundle identifier: `info.jonathangreig.suntagma`. main.rs copies the window places over from the old one once.
 
 ## The engine (build tools in the app)
@@ -26,14 +27,14 @@ editing the volume's chapters.
 - Since December 2026 the build tools ship with the app: `engine/scripts/`, `engine/Makefile`, `engine/style-default/`
   (first copied from that volume's own tooling). Tool changes now go in `engine/`, not a volume's `scripts/`.
 - A project without its own `scripts/` runs the engine: `engine.py` rewrites `scripts/...` commands, and the project's
-  two-line `Makefile` includes `~/.config/volume-editor/engine/Makefile` (a link the app keeps). A project with its own
+  two-line `Makefile` includes `~/.config/suntagma/engine/Makefile` (a link the app keeps). A project with its own
   `scripts/` (the first volume, or one frozen with "Include build tools", on the list of projects; on the web `/webmode/projects/tools`) runs those. `style/` is always the project's own.
 - New projects (Volumes page, `volumes.create`): a volume has `chapters/` + `_toc.yaml` + `bib/volume.bib`; a paper is
   `paper.md` + `paper-library.bib` at the top (`type: paper` in project.yaml, chapter id `paper`). Every path to a
   chapter or the .bib goes through `paths.py` (app) or `scripts/common/project.py` (engine), never a literal `chapters/`.
 - Python packages: Homebrew's Python refuses `pip install` (PEP 668), so `launch.sh` makes one app-wide venv,
-  `~/.config/volume-editor/venv` (from `packaging/requirements.txt`), started through the small script
-  `~/.config/volume-editor/python` (not a symlink, or the venv is not found). The engine Makefile uses that venv when a
+  `~/.config/suntagma/venv` (from `packaging/requirements.txt`), started through the small script
+  `~/.config/suntagma/python` (not a symlink, or the venv is not found). The engine Makefile uses that venv when a
   project has no `.venv`; the packaged app bundles its own Python instead. Run the tests with that Python.
 - Pictures of PDF pages are made by `pdfpic.py` (PyMuPDF, else Ghostscript, else sips), never `qlmanage`: macOS puts a helper's
   privacy questions in the app's name, and Quick Look is the suspect for the Apple Music one. For the same reason, never
@@ -102,7 +103,9 @@ editing the volume's chapters.
 - Notes and comments: a side panel is the default in the Edit view (`panelDraw` in writer.py; View ▾: Side panel, In the
   margin, Pop-up, Hidden; `VW.place`). The facing page has the same panel.
 - Left sidebar (shell.py `draw`): status line, Contents/Outline with Edit, then the project's pages (`proj(...)`).
-- Focus (shell `focusable`/`focus`): hides sidebar, top bar and formatting row; pages get `{focus:true}` by postMessage.
+- Focus (shell `focusable`/`focus`): hides sidebar, top bar and formatting row (in Text also the row with Edit text and the
+  word count; the count moves to the foot, `#fwc`); pages get `{focus:true}` by postMessage. The page starts below an empty 40px
+  strip, so nothing lies under the Mac's window buttons or Exit Focus; `#fdrag` over the strip moves the window.
   The desktop app narrows the window through `/desktop/focus?on=&w=` (`focus_window` in main.rs) and restores it.
 - Commentary ↔ text (`commentary.py`, `/commentary/peek|check|add|save`): a lemma is `### [1.3](#1.3) words {.lemma}` in any
   chapter. The facing page gets `D.comm` (C badge, dotted lemma words with a peek, Commentary chip, ⌥⌘L Add commentary note,
@@ -132,6 +135,10 @@ editing the volume's chapters.
   `xpeek.js` (`XPeek.init`): lemma chips, peeks, click opens, Side by side, flags. Changes mode keeps the margin.
 - Tables in the Edit view are edited as tables (`tabled.js`, `TabEd`): pipe tables only, written back padded; its bar's
   Markdown button opens the text. Tests run its Markdown side in macOS's `jsc` (tests/test_commentary.py).
+  A new table goes to the caret (`tableAt`; `CARET` remembers it, the picker takes it away). The whole table: ⌘A twice, the bar's first button, or
+  Backspace right after it (`TabEd` `select`); Delete or cut removes it (`tableCut`), a pasted pipe table comes in as one (`tablePaste`).
+- Undo of a fixed piece (table, picture, front matter): `snap` keeps its Markdown (`mdNow`) and `restoreSnap` draws it again with `w._draw`; never
+  `load()` after a change, it empties the history. `histStep` makes a change its own step. `GONE`: blocks a save left out, sent as new when undo brings them back.
 
 ## What the Edit view draws (December 2026)
 
@@ -263,7 +270,7 @@ rebuilt note.
   Headings) makes its headings unnumbered: chapter-header.lua in chapter builds, assemble_volume.unnumber_headings in
   volume builds. A chapter cannot switch numbering on when the project has it off.
 - Edit view: straight quotes are drawn curly (`smartText`, span `.rq` with `data-q`), saved straight.
-- The Aa formatting bar starts hidden; its state is kept in `~/.config/volume-editor/ui.json` (`prefs.ui_get`,
+- The Aa formatting bar starts hidden; its state is kept in `~/.config/suntagma/ui.json` (`prefs.ui_get`,
   POST `/prefs/ui`), since each launch's port gives the page a new localStorage.
 - The side panel's Suggestions filter lists the text's suggestions first, then the notes' ("In the notes").
 - `keywords:` front matter (`[a, "b, c"]`, a block list, or `a; b`) is in Details as one "a; b" field
@@ -328,6 +335,12 @@ rebuilt note.
 - Links on screen: the contents list has the text's color (teal and underlined under the pointer), other links in the text #1F5C73. PDF and Word: black
   (`Hyperlink` in reference.docx). In Read and Changes a jump stops below the bar through `html{scroll-padding-top}` (the ids are on the sections).
 - Existing projects need contents.lua, the defaults files and reference.docx copied in.
+- In both PDFs the list looks as TOC 1, TOC 2 ... in Word: from the margin, 0.8cm in per level, 3pt between all lines (`LATEX_LIST`, `TYPST_LIST`).
+- Word: first-paragraph.lua names a style for every running paragraph ("Body Text" too): pandoc gives its own "First Paragraph" to the next
+  paragraph without one, so the second after a heading lost its indent. The list's space above and below is a 1pt-high paragraph (`docx_gap`).
+- The opening: a line per author when their affiliations differ (`affillinemid` for all but the last; each environment chapter-header.lua writes must be in
+  centered.lua's ENVS, or it prints as a plain centered paragraph), 12pt more above the text when no abstract, keywords or note stands between
+  (chapter-header.lua for LaTeX, `ve-text(air:)` for Typst).
 
 ## Panel widths, caret after note marks (Dec 17)
 - The left sidebar and the right panel (Edit #wside, Read/Changes #rside) are resizable: server.py GRIP (injected into every page) sets the CSS variables --sw / --rpw from localStorage ve-sw / ve-rpw (mirrored to ui.json "sidebar" / "panel") and defines veGrip(panel, key, side, min, max, part of the window it may take). The Side by side text (#sbs, Read and Edit) has its own: ve-sbw / --sbw / "sidebyside" (use --sbx, the width capped at 70% of the window). Double-click the edge for the usual width.
@@ -358,7 +371,7 @@ rebuilt note.
 - A project without version history: Project settings, `#sharing`, has the button (`remotes.turn_on_history`, POST /history/turn-on); the shell's "Turn on…" goes there.
 - pywebview is only the window of `launch.sh` / `volume.py app --window`; the Tauri app does not use it, so Setup does not list it.
 - App settings (setup_pages.app_settings_page): you, citation styles for every project (engine/csl/ + ~/.config/
-  volume-editor/csl/, csl.py `shelf`, `fetch --shelf`), reference libraries. A project's "Use this" on a shelf style
+  suntagma/csl/, csl.py `shelf`, `fetch --shelf`), reference libraries. A project's "Use this" on a shelf style
   (`shelf:<name>.csl`) copies it into style/ first, so the project stays self-contained.
 - Bib entry editor Fields view: ESSENTIAL fields per entry type (empty ones shown, left out of the file when empty),
   other fields under "Also in this entry"; Advanced shows only what the entry holds.
@@ -377,8 +390,15 @@ rebuilt note.
 - Layout's preview (Dec 24): a build is told apart by `files[k].t` (milliseconds), never by `when` (words, minutes only). A build asked for while another
   runs waits in `NEXT` (layout.py `go`): the last one asked, a button before an automatic update. pandoc cannot number headings in .odt.
 - pandoc 3.15 writes a horizontal rule in Typst as `#divider()`, older ones `#horizontalrule`: house.typst defines both.
+- A rule in Word (Dec 24): pandoc writes a drawn shape, which LibreOffice (the preview) draws as a hollow bar shifted right. `scripts/export/horizontal_rule.py`
+  makes it an empty paragraph with a line under it in every Word build (from fix_table_cell_styles.py, and the facing builds); pandoc reads that back as a
+  rule. Nothing to copy into projects, except those with their own `scripts/`. Tests: `test_horizontal_rule.py`.
 - LaTeX's soul (`\hl`, `\st`) stops at Greek, citations, notes or an invisible character (U+200C) and drops letters such as ṣ: filters/highlight.lua keeps it
-  for plain text only (other highlights gold, other strike-outs drawn word by word). `page_setup.highlight_filter` adds it to projects whose pdf.yaml lacks it.
+  for plain text only (other highlights gold, other strike-outs drawn word by word). `page_setup.highlight_filter` adds it to projects whose pdf.yaml lacks it,
+  in the builds and in the previews of the looks (`looks.preview_cmd` reads style/defaults/pdf.yaml itself, without page_setup.prepare).
+- A look is read after style/preamble.tex, so after bidi: a package that bidi wants before it stops the PDF (lineno in the "Wide-margin draft" look, which
+  says how it is dealt with). Try a changed look with a real XeLaTeX build.
+- References in Layout (PDF only, `BIBS`): "No bibliography" needs `-M suppress-bibliography=true` as well; without a refs div citeproc puts the list at the end.
 - keywordbib.lua: headings and HTML comments may stand between the refs_* divs of one bibliography. Projects keep their own copy in style/filters/.
 - There is no Export page (removed Dec 24): `/export` and `/layout` go to `layout.landing` (the chapter asked for or the first; `?volume=1` asks about the whole volume).
   Layout's "Recent files" is `exports.recent`: what is in exports/, each file once, plus this session's failed builds. A preview is started with `preview=1`

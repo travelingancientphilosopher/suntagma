@@ -11,7 +11,7 @@ What Create does, in order, printing each step (the job page shows it):
      otherwise make the folder with volumes.create (no Git yet)
   2. from Word: each staged .docx becomes a chapter (scripts/ingest/ingest_docx.py), in the order given; a paper takes one
   3. version history: git init, your name as the author, a first saved version. With a Dropbox or iCloud folder the history
-     lives outside it, on this Mac (~/.config/volume-editor/history/<name>.git), so the cloud never syncs Git's files
+     lives outside it, on this Mac (~/.config/suntagma/history/<name>.git), so the cloud never syncs Git's files
   4. GitHub: a private repository under the signed-in account, the first copy sent, co-editors invited by GitHub name
 """
 from __future__ import annotations
@@ -28,9 +28,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import appfolder as AF  # noqa: E402
 import volumes as VOLS  # noqa: E402
 
-CONF = Path(os.environ.get("VOLUME_APP_CONFIG") or Path.home() / ".config" / "volume-editor" / "config.json").parent
+CONF = AF.config_file().parent
 STAGE = CONF / "staging"
 HISTORY = CONF / "history"
 

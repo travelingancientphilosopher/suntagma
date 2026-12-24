@@ -1,179 +1,94 @@
 # Suntagma
 
-A small dashboard for the volume, running on **your own computer** only. The shared copy of everything is the
-volume's Git repository; there is no server to log in to.
+**A grand unified editor and manager for academic writing projects**, built on [Pandoc](https://pandoc.org), [Typst](https://typst.app) and LaTeX.
 
-## First time
+Suntagma is for scholars who write papers, edit volumes or translate texts, and whose co-authors and publishers work in Word. You write and edit in one window, exchange Word files with everyone else, and keep the text itself in plain files that belong to you.
 
+![A chapter of an edited volume, with comments, footnotes and suggested changes beside the text](docs/images/edited-volume.png)
+
+## What you can make
+
+- **A paper**, on your own or with co-authors.
+- **An edited volume**, with its chapters, their authors, and an overview of who has which chapter and what is waiting for you.
+- **A facing translation**, with the original and the translation side by side, section by section, and room for a commentary.
+
+![A facing translation, with Greek on the left and English on the right](docs/images/facing-translation.png)
+
+## What it does
+
+- **Word files, out and back in.** Send a Word file with comments and tracked changes. When it comes back, go through the changes one by one, including those made without Track Changes.
+- **Comments and suggestions.** Discuss a passage beside the text, suggest changes instead of making them, and see everything still open in one list.
+- **References.** Add works by DOI, ISBN or title, or copy them from a Zotero export. Suntagma points out citations with no entry and entries that look damaged, and formats the bibliography in the style you choose.
+- **Versions.** Save versions as you go, see what changed between them, and return to an earlier one. Projects can be shared with co-editors through a Git repository.
+- **Layout and export.** Set the page and type with a preview beside them. Papers and chapters export to PDF, Word, OpenDocument, EPUB, web page, LaTeX, JATS and Markdown. Whole volumes and translations have fewer formats for now.
+
+## Your files, with or without the app
+
+This is the main idea behind Suntagma. A project is an ordinary folder of plain files that you can open anywhere:
+
+- the **text**, in Markdown;
+- the **references**, in a BibLaTeX file;
+- the **layout**, in a `style/` folder with Pandoc settings, filters and a Word template;
+- a **Makefile** with the build commands, and a README that explains them.
+
+So you can write in another editor, such as iA Writer, and come to Suntagma for the editorial work: comments, returned Word files, references and layout. It reads the same files, so your changes are there when you come back.
+
+You can also build everything from the Terminal, with the same tools the app uses. In a paper's folder, for example:
+
+```bash
+make                # lists what you can build
+make pdf            # the PDF
+make docx-author    # a Word file for co-authors
 ```
-python3 volume.py init            # asks for the repository URL, branch, folder, your name
-python3 volume.py doctor          # checks Python, Git, pandoc 3, XeLaTeX, fonts
+
+`make` uses the build tools that come with Suntagma. "Include build tools" in the app copies them into the project, which then builds on a computer without Suntagma. Even without them, plain Pandoc is enough for a paper or a chapter:
+
+```bash
+pandoc paper.md --defaults style/defaults/docx.yaml -o paper.docx
 ```
 
-If the repository is private and uses https, Git asks once for your username and a personal access token (not your
-password); macOS keeps it in the Keychain. An ssh URL works too.
+## Install
 
-## Every day
+Suntagma comes in two versions:
 
+- **Mac:** an app with its own windows and menus. This is the main version.
+- **Web:** the same app in a browser, hosted on your own server.
+
+**Windows and Linux** should be possible, since the code is set up to build for them, but this is untested.
+
+### On a Mac
+
+**There is no ready-made download yet.** The first one will appear on the [Releases page](https://github.com/travelingancientphilosopher/suntagma/releases). It will not be signed by Apple, so macOS will refuse to open it the first time. You only need to allow it once:
+
+1. Try to open Suntagma, and close the warning.
+2. Within an hour, go to System Settings > Privacy & Security, scroll down to Security, and click Open Anyway.
+3. Enter your password. From then on, Suntagma opens with a double-click.
+
+On macOS 14 or earlier, you can right-click the app and choose Open instead.
+
+Until the download is available, you can run Suntagma on a Mac from its source, if you are comfortable with the Terminal. With [Homebrew](https://brew.sh) installed:
+
+```bash
+brew install python pandoc typst
+git clone https://github.com/travelingancientphilosopher/suntagma.git
+cd suntagma
+./launch.sh
 ```
-python3 volume.py app             # opens the dashboard at http://127.0.0.1:8765
-python3 volume.py sync -m "what you did"
-python3 volume.py status
-```
 
-The dashboard shows each chapter's status, length against the target, open items (review comments, highlights,
-TODO marks, citations the linker could not resolve), who last changed it, and links to "what changed" against the
-baseline or against what was last sent. Its Sync button does the same as `volume sync`.
+The first start takes a little longer, because it downloads a few Python packages. Then choose what you want to make, or start from Word files you already have. Facing translations and whole-volume PDFs also need LaTeX, which the app offers to install.
 
-If two people changed the same lines, the sync stops and lists the files; `volume sync --abort` goes back to
-before it. Author-return files (Word files from authors) are not in Git: keep them wherever you keep them now.
+### On the web
 
-## The bibliography page
+You need a server that runs Docker. The [setup notes](deploy/README.md) explain how to install it, and who to invite. The app has been tried in web mode, but the Docker installation has not been tested yet.
 
-The dashboard's **Bibliography** tab (`/bib`) is the workbench for `bib/volume.bib`:
+## Status
 
-- **The line under the title** — what needs doing, most urgent first: cited works with no entry, typed citations the linker could not match, drafts to check. Not there when nothing does. Clicking a part shows those works in the list ("Add entry" opens the editor).
-- **The menu beside the search box** — all entries, or one group, with its number: also never cited, look damaged, odd or incomplete. A group with nothing in it is left out.
-- **Add an entry** — paste the reference, press *Draft* (the volume's own parser makes BibLaTeX, flagged `AUTO-GENERATED`), correct it, press *Preview* to see how it prints in the volume's citation style, then *Save*. Afterwards the page offers to re-run the citation linker on that chapter: first a dry run, then *Apply* (the chapter's earlier text is copied to `build/bib-backups/chapters/`).
-- **Drafts to check** — the auto-generated entries; open one, correct it, tick "checked" and the flag is removed.
-- **Never cited** — tick the ones to delete.
+Suntagma is at version 0.1.0, and it is young. It is developed and used on a Mac. Keep a backup of anything you care about, and please [report problems](https://github.com/travelingancientphilosopher/suntagma/issues).
 
-Every save is checked first (one well-formed entry, a usable key, no clash), written atomically, and the previous file is kept in `build/bib-backups/` (the latest 30). A save is refused if `volume.bib` changed after you opened the entry. New entries go beside the entry whose key sorts just before them, so the file is never reshuffled; `python3 scripts/bibliography/bibfile.py sort` shows what a full sort would change (`--apply` does it, as a one-time large diff).
+## For developers
 
-## Edits made without Track Changes, and notes left for hand work
-
-When a returned file is imported, the app runs the importer twice behind the scenes: once as usual, once with only the
-tracked changes applied. Comparing the two tells which edits were tracked in Word and which were typed in without
-Track Changes. On the review page:
-
-- **Tracked changes** and **Edits made without Track Changes** are separate sections; each card carries a small tag.
-  Untracked edits start accepted (the editor did write them) but are grouped so you can check them as a set.
-- Every card has *change the new wording* (or *edit the paragraph*): fix the text before it goes in.
-- Notes that merely repeat a card (the "new paragraph found" note; a tracked insertion whose text is already there as a
-  paragraph or edit) are folded into that card, which says "Also recorded as a tracked insertion by …".
-- **Paragraph break deleted** cards show the spot with a ¶. *Join them now* merges the two paragraphs; *Keep note* leaves
-  the note in the chapter; *Dismiss* drops it.
-- **Tracked insertion that could not be placed**: the text sits in a box. Edit it, choose *Put it here* (before the first
-  paragraph, or after any paragraph) and press *Insert this text*.
-- A new paragraph the importer put at the end (below "Unplaced review comments") asks you to choose its place.
-- The commit message records how many untracked edits were accepted and how many texts were changed by hand.
-
-## Editing in the Read view
-
-With the page served by the app, hovering a paragraph or heading shows a ✎ at its left. It opens a **visual editor**: the paragraph
-as formatted text, like Word. Type normally; select words and use **B**, *I*, Highlight, x² or Link (Cmd-B, Cmd-I, Cmd-K work too).
-**+ Citation** searches the bibliography (author, title or key) and takes an optional page range; clicking a citation chip changes
-or removes it. **+ Footnote** adds a note at the cursor and opens its text; clicking an existing footnote chip opens and edits that
-note, and "Remove this footnote" takes mark and note out together. New notes are written into the chapter right after the
-paragraph (and its comments); everything is saved in one step and one Undo takes it all back. A heading keeps its `##` and
-`{.unnumbered}`; only its words are edited.
-
-The visual editor never rewrites what it does not understand: before opening, it converts the paragraph to its tree and back and
-checks it gets the identical text. If not (a table, a raw HTML tag, a lone `*`), the paragraph opens as **source text**, with a
-Preview button, and **Source / Visual** switches between the two. Things it keeps as grey chips (inline code, `[]{#id}` anchors,
-attribute spans, raw HTML) are kept exactly as written. Typed asterisks, brackets and the like are escaped so they cannot turn
-into markup by accident.
-
-Nothing is committed by an edit; Sync does that (or tick "save a version after every change" in the ··· menu of the Comments tab). If the chapter
-changed since the page was drawn the save is refused and you reload. The other Read features: footnotes as margin notes (click a
-marker to open, they stay open until Collapse), Word-style comment cards with Reply, Resolve and Delete written back to the file,
-✎ Edit entry on bibliography entries (a field-by-field BibLaTeX editor), and a Preview / Markdown toggle.
-
-## The chapter page, and navigation
-
-Clicking a chapter's title opens its **chapter page**: what needs attention (places to settle, news from others, problems to
-check), open items, comparisons with earlier versions, recent saved versions and your own recent edits, and buttons for
-Read and edit, Comments, Take in a returned Word file, Layout. The top bar is Chapters, To do and comments, Bibliography
-and a **More** menu (Take in a Word file, Layout, History and undo, Settings, Help); "Changes to settle" appears when there are any.
-Help starts with a five-step getting-started list.
-
-## Since you last looked
-
-The app remembers, **on this computer only** (`build/looked.json`), the saved version of the volume at the moment you last marked
-each chapter as seen. Chapters changed since by *other people's* saved versions are listed on the first page ("New from others
-since you last looked": who, when, paragraphs changed or added, new comment threads and replies), on the chapter page, and after a
-Sync ("Brought in from others"). **See what changed** opens the Changes view against that older text; **Mark as seen** (there, on the
-chapter page, or "Mark all as seen") moves the marker to now. The first run counts everything as seen. Your own saved versions do not
-count as news. This needs the volume to be a Git checkout.
-
-## Changes view
-
-The dashboard's "since baseline / since sent" links and the import's "whole file side by side" now open the same page as Read,
-with insertions in green and deletions struck through, comments marked new or removed, the reference list diffed (new,
-changed, no longer cited entries), and j / k to walk through the changes. Preview and Markdown views are both available.
-
-## Changes to settle (conflicts)
-
-When two people changed the very same words, the merge leaves both versions in the chapter file between `<<<<<<< yours`,
-`=======` and `>>>>>>> others` (during a sync Git runs a rebase, and the marks say which side is which; Git's own
-`ours`/`theirs`/`HEAD` marks are understood too). The **Changes to settle** page (it appears in the menu with a count when
-there is something to settle, and the dashboard shows a red box) lists each place with the two versions side by side and the
-differing words marked. Choose *keep yours*, *keep theirs*, *keep both*, *write it myself* or *keep neither*, per place or for the
-whole chapter ("Keep yours everywhere"). Places left unchosen stay in the file. When the last place of a file is settled the file is
-marked resolved for Git, and when that was the last file of a half-done sync (or merge) the sync continues; "Give up this sync" goes
-back to before it. A chapter that still has conflict marks opens a notice in Read instead of a garbled page ("Read it anyway" is there).
-
-## Problems found in the files ("to check")
-
-`checks.py` reads each chapter file (no Pandoc needed) and lists, on the Mistakes tab and as a red/amber box on the dashboard:
-a footnote mark with no note (the cause of Pandoc's "found N named footnote reference(s) ... produced N-1"; fix: write the note there
-or take the mark out), a note nothing refers to, a note defined twice, a citation key that is not in the bibliography, a ==highlight==
-that is not closed, an unclosed front-matter header, leftover conflict marks, and comments whose anchored words are gone.
-Error messages from Pandoc and the other tools are turned into a plain sentence by `friendly.py`, with the original under "Technical details".
-
-## Comment anchors
-
-A comment sits after its paragraph and is anchored to a phrase of it. If the phrase is **edited in the app** (the pencil editor), the
-anchor follows the edit: it becomes the words that now stand where the phrase stood. If the phrase is **simply missing** (and nothing says
-where it went), the anchor moves to the **last word of the paragraph**: the Read view marks that word, and the check above lists the comment with
-a "Move it to the last word" button that writes this into the file. Years and citations inside a phrase are ignored when matching, because the
-page draws a citation differently from the file (`anchors.py`).
-
-## History and undo
-
-Every change the app makes to a chapter file (paragraph edits, highlights, replies and resolves, TODO and note fixes, settling conflicts,
-restoring a version) goes through `undo.py`: the file as it was is kept in `build/undo/`, and the change is listed on the **History** page,
-where it can be undone (if the chapter has changed since, the page says so and asks first). The messages after an edit carry an **Undo** button.
-The last 300 changes are kept. This is separate from Git and covers changes that were never saved or synced. The **Help** page explains the app's terms.
-
-## Tests
-
-`VOLUME_REPO=<path to the volume> python3 -m unittest discover -s tests` runs the checks (about 100, a few seconds): the paragraph merge, conflict settling (including a
-real half-done sync in a throw-away Git repository), anchors, problem checks, Open items actions, paragraph edits, the visual editor's Markdown conversion (run under Node, skipped without it) and its note saving, "since you last looked", versions, undo, and a
-smoke test that starts the server on a free port and opens every page. They build their own small volume in a temporary folder and never touch
-yours. Two of them need Pandoc 3 (they are skipped without it).
-
-
-## Bibliography, entry editor and volume details
-
-- **Bibliography page**: all entries with search (author, title, year, key, DOI, ISBN), paging, filters, and editing in place; one line under the title for what needs doing, and a menu with the groups and their numbers. "＋ New entry" opens the shared entry editor.
-- **Entry editor** (`bibedit.js`, also used in the Read view, the cite picker and the Markdown view): a Fields form and a BibLaTeX source tab, a lookup bar (DOI and ISBN via Crossref / Open Library / Google Books, or author and title), "Protect capitals" for `{{ }}`, BibLaTeX tips, live "worth a look" notes and a preview. Saving goes through the same validated, backed-up path as before.
-- **Damaged entries** (`bibtools.py`): a check of the information (missing parts, garbled characters, HTML in titles, odd years, bad DOI/ISBN, run-together authors, duplicates), listed under "Look damaged" in the menu.
-- **Read view**: open notes stay open while you click other notes or the text and close when you click in the margins; the marker lights up with the note; citation chips have "Edit entry"; the picker has "New bibliography entry"; the preview shows a footnote as a footnote (no parentheses) and a paragraph with its notes. The Markdown view has a pencil per block and hover "Edit entry" on `[@key]`.
-- **Import** takes a new paper (Word or PDF; PDF needs `pymupdf`) as well as a returned Word file.
-- **Volume details**: Settings edits the `volume:` block of `_toc.yaml` and `project.yaml`; the chapter page has "Chapter details…" for the front matter (standard fields, authors, custom attributes, raw YAML). Edits are line-level (`yamledit.py`), keep comments, and are undoable.
-
-## The workspace window, and running as an app
-
-`/workspace` is the main entry point: one window with a sidebar (the chapters with status dot and open-item count, and the
-tools), a top bar (back/forward, ⌘K search and commands, the save/sync state with a Sync button, running exports and imports) and
-the page itself in a frame. The older pages are unchanged; when framed they hide their own navigation (`ui.js` sets class `emb`
-on `<html>`), links that would open a new tab stay in the window, and the browser's `confirm()` boxes are replaced by in-page ones
-(`ask()` / `ask2(form, msg)` in `ui.js`; a test makes sure `confirm(` is not used again). Opening `/` still works in a plain tab.
-
-Own window instead of a browser tab (macOS): `pip3 install pywebview`, then `python3 volume.py app --window`.
-`launch.sh` (and so `Suntagma.app` from `make_app.sh`) uses the window automatically when pywebview is importable, and the
-browser otherwise. The window closes the app. Links to other websites are handed to the default browser (`/open-url`).
-Not yet done for a fully self-contained download: bundling Python, pandoc and the volume's Python packages into the .app, code
-signing and notarization. LaTeX (for PDFs) cannot be bundled and stays a separate install.
-
-## Packaging, setup check, updates
-
-- `packaging/` builds a self-contained `Suntagma.app` (own Python, pandoc, packages): `bash packaging/build_app.sh [--dmg]` on a Mac; see `packaging/README.md`, including the draft Homebrew formula and cask.
-- App settings, "Setup and updates" tab: what is installed, one-click installs (Homebrew, TinyTeX) and Updates (on a first launch also getting a volume from its Git address).
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) explains how to run, test and build the app, and where things are in the code.
 
 ## License
 
-Suntagma is free software under the GNU Affero General Public License, version 3 or (at your option) any later version:
-see [LICENSE](LICENSE). The built app also carries Pandoc, GNU make, Typst, Python and other programs under their own
-licenses; [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists them and says what a download of the app must include.
+Suntagma is free software under the [GNU Affero General Public License](LICENSE), version 3 or (at your option) any later version. The programs and files it includes keep their own licenses, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

@@ -3,7 +3,7 @@
 Two sources, whichever applies:
 
   * the app is a Git checkout with a remote  ->  `git fetch`, count the new commits; "Update now" runs `git pull --ff-only`
-  * the app is the double-click bundle (no Git) ->  an update address: ~/.config/volume-editor/config.json  "update_url": "https://..."
+  * the app is the double-click bundle (no Git) ->  an update address: ~/.config/suntagma/config.json  "update_url": "https://..."
     (or the VOLUME_UPDATE_URL environment variable). It may be a GitHub "latest release" API address
     (https://api.github.com/repos/OWNER/REPO/releases/latest) or any small JSON file {"version": "0.2.0", "url": "https://...", "notes": "..."}.
     "Download" then opens the release page / download address; replace the app with the new one.
@@ -21,6 +21,7 @@ import time
 import urllib.request
 from pathlib import Path
 
+import appfolder as AF
 import wording as WD
 
 HERE = Path(__file__).resolve().parent
@@ -29,7 +30,7 @@ _STATE: dict = {"state": "unknown", "at": 0}
 
 
 def _cfg_path() -> Path:
-    return Path(os.environ.get("VOLUME_APP_CONFIG") or Path.home() / ".config/volume-editor/config.json")
+    return AF.config_file()
 
 
 def _cfg() -> dict:
@@ -180,7 +181,7 @@ def html(S, token: str, q: str) -> str:
         lines.append(f"<p class=warn>Could not check: {e(c.get('error', ''))}</p>")
     elif how == "none":
         lines.append("<p class=by>No update source is set. For a Git copy of the app, add a remote (<span class=mono>git remote add origin &lt;address&gt;</span>); "
-                     "for the double-click app, put <span class=mono>\"update_url\"</span> in <span class=mono>~/.config/volume-editor/config.json</span> "
+                     "for the double-click app, put <span class=mono>\"update_url\"</span> in <span class=mono>~/.config/suntagma/config.json</span> "
                      "(a GitHub releases address or a small JSON file).</p>")
     when = time.strftime("%Y-%m-%d %H:%M", time.localtime(c["at"])) if c.get("at") else "never"
     js = ("<script>(function(){const T=%s,Q=%s;const post=(p,o)=>fetch(p+Q,{method:'POST',body:new URLSearchParams(Object.assign({token:T},o)),headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(r=>r.json());"

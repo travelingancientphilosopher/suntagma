@@ -27,7 +27,7 @@ func ping(_ port: Int) -> Bool {
     var req = URLRequest(url: url)
     req.timeoutInterval = 1.5
     URLSession.shared.dataTask(with: req) { data, _, _ in
-        if let d = data, let s = String(data: d, encoding: .utf8), s.contains("volume-editor") { ok.value = true }
+        if let d = data, let s = String(data: d, encoding: .utf8), s.contains("suntagma") || s.contains("volume-editor") { ok.value = true }
         sem.signal()
     }.resume()
     _ = sem.wait(timeout: .now() + 2.5)

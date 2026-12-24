@@ -364,6 +364,23 @@ class Facing(unittest.TestCase):
         self.assertEqual(res["files"], [], res)
 
     @unittest.skipUnless(pandoc3(), "needs pandoc 3")
+    def test_a_rule_in_the_word_table_comes_back(self):
+        sys.path.insert(0, str(SCRIPTS / "facing"))
+        import facing_docx as FD
+        import facing_import as FI
+        import zipfile
+        side = FM.read_side(self.rf)
+        self.rf.write_text(FM.set_block(side, "2", "The Egyptians.\n\n---\n\nAnd the others."), encoding="utf-8")
+        out = self.root / "build" / "docx" / "r.docx"
+        FD.build(self.root, "text/01-prologue", out, "none")
+        x = zipfile.ZipFile(out).read("word/document.xml").decode()
+        self.assertNotIn("v:rect", x)
+        self.assertIn("<w:pBdr>", x)
+        res = FI.run(self.root, "text/01-prologue", out, False)
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(res["files"], [], res)
+
+    @unittest.skipUnless(pandoc3(), "needs pandoc 3")
     def test_word_manuscript_arrangements(self):
         import zipfile
         self.mark()

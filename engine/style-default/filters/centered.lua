@@ -26,7 +26,7 @@ end
 
 -- header pieces that chapter-header.lua builds for the PDF; each is a LaTeX environment of the
 -- same name (style/preamble.tex)
-local ENVS = { "affilline", "chaptermeta", "abstractbox", "provisionalbox", "tocpart", "tocshort", "tocshortu", "tocformal", "tocformalu", "chaptersubtitle", "chapterbyline" }
+local ENVS = { "affilline", "affillinemid", "chaptermeta", "abstractbox", "provisionalbox", "tocpart", "tocshort", "tocshortu", "tocformal", "tocformalu", "chaptersubtitle", "chapterbyline" }
 
 local function env_of(div)
   for _, c in ipairs(div.classes) do

@@ -8,16 +8,17 @@ cask "suntagma" do
   sha256 arm:   "REPLACE_ARM64_SHA256",
          intel: "REPLACE_X86_64_SHA256"
 
-  url "https://github.com/OWNER/volume-editor/releases/download/v#{version}/Suntagma-#{version}-#{arch}.dmg"
+  url "https://github.com/travelingancientphilosopher/suntagma/releases/download/v#{version}/Suntagma-#{version}-#{arch}.dmg"
   name "Suntagma"
   desc "Local editing app for an edited volume written in pandoc Markdown"
-  homepage "https://github.com/OWNER/volume-editor"
+  homepage "https://github.com/travelingancientphilosopher/suntagma"
 
   depends_on macos: ">= :big_sur"
 
   app "Suntagma.app"
 
   zap trash: [
+    "~/.config/suntagma",
     "~/.config/volume-editor",
     "~/Library/Logs/Suntagma.log",
   ]

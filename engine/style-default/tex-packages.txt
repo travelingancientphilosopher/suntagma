@@ -27,6 +27,7 @@ etoolbox
 # --- page, notes, headings, tables
 geometry
 setspace
+lineno
 fancyhdr
 titlesec
 footmisc

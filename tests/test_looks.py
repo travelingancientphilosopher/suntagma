@@ -49,6 +49,14 @@ class Looks(unittest.TestCase):
         self.assertNotIn("Note b", x)
         self.assertTrue(x.startswith("---\ntitle: X\n---\n"))
 
+    def test_preview_of_an_older_project_has_the_highlight_filter(self):
+        y = self.root / "style" / "defaults" / "pdf.yaml"
+        y.write_text("".join(x for x in y.read_text(encoding="utf-8").splitlines(True) if "highlight.lua" not in x), encoding="utf-8")
+        for lid in LK.BY_ID:
+            LK.preview_cmd(self.root, P.PAPER_ID, lid)
+            made = (self.root / "build" / "looks" / P.PAPER_ID / f"{lid}.yaml").read_text(encoding="utf-8")
+            self.assertEqual(made.count("highlight.lua"), 1, lid)
+
 
 if __name__ == "__main__":
     unittest.main()

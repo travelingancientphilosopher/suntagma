@@ -5,8 +5,8 @@
 # Replace OWNER, the tag and the sha256 (curl -sL <url> | shasum -a 256) once the repository is on GitHub.
 class Suntagma < Formula
   desc "Local editing app for an edited volume written in pandoc Markdown"
-  homepage "https://github.com/OWNER/volume-editor"
-  url "https://github.com/OWNER/volume-editor/archive/refs/tags/v0.1.0.tar.gz"
+  homepage "https://github.com/travelingancientphilosopher/suntagma"
+  url "https://github.com/travelingancientphilosopher/suntagma/archive/refs/tags/v0.1.0.tar.gz"
   sha256 "REPLACE_WITH_SHA256_OF_THE_TARBALL"
   version "0.1.0"
 

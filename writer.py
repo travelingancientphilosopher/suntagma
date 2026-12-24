@@ -747,7 +747,7 @@ body.wcp .cmk.pop .cc{display:block;position:absolute;left:0;top:.2em;width:330p
 .bch .br{display:flex;gap:8px;align-items:center}.bch .br .sp{flex:1}.bch .err{color:#A33B0E;font-size:12.5px}.bch button{font:13px system-ui;border:1px solid #CFC8B8;background:#fff;border-radius:7px;padding:3px 12px;cursor:pointer}.bch button.ok{background:#1F5C73;border-color:#1F5C73;color:#fff}
 #backb{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:45;display:none;font:600 13px system-ui;background:#1F5C73;color:#fff;border:0;border-radius:18px;padding:6px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #style:disabled{opacity:.5;cursor:default}
-#wside{position:fixed;right:0;bottom:0;width:var(--rpw,300px);z-index:21;display:none;flex-direction:column;background:#F8F6F1;border-left:1px solid #E3DED3;font:13px/1.45 system-ui;color:#23272B}body.wsp #wside{display:flex}#wside .sf{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:10px 12px 8px}#wside .sf button{border:0;border-radius:99px;padding:2px 9px;font:12px system-ui;background:#EAE6DC;color:#3B434B;cursor:pointer}#wside .sf button.on{background:#1F5C73;color:#fff;font-weight:600}#wside .sf .sp{flex:1}#wside .sf .vw,#chips .vw{background:none!important;border:0!important;color:#5E656C!important;font:12px system-ui;padding:2px 4px!important;cursor:pointer}#wside .sl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:0 12px 12px}#wside .pc{background:#fff;border:1px solid #E3DED3;border-radius:10px;padding:8px 10px;cursor:pointer}#wside .pc:hover{border-color:#C9C1AE}#wside .pc.cm{background:#FFFDF2;border-color:#EAD9A0}#wside .pc.cm.on{border-color:#B8901C;box-shadow:0 0 0 3px rgba(233,210,138,.45)}#wside .pc.res{opacity:.6}#wside .pc.fn.on{border-color:#9CC0CD;box-shadow:0 0 0 3px rgba(156,192,205,.35)}#wside .pc .k{font-size:12px;color:#5E656C;margin-bottom:2px}#wside .pc .an{font-size:12px;color:#8A6A12;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wside .pc .who b{font-weight:600}#wside .pc .who i{font-style:normal;font-size:11.5px;color:#8A9096;margin-left:5px}#wside .pc .tx{white-space:pre-wrap;word-break:break-word}#wside .sgh{font:600 11px system-ui;letter-spacing:.05em;text-transform:uppercase;color:#8A8F94;margin:14px 4px 6px}#wside .pc .tx ins{text-decoration:none;background:#E3F2E5;color:#17451F}#wside .pc .tx del{color:#7A1F12;text-decoration:line-through;background:#FBEAE7}#wside .pc .tx .rcm{font-style:italic;color:#6B665A}#wside .pc .nrep{font-size:12px;color:#5E656C;margin-top:3px}#wside .pc .ft{font-size:12px;color:#5E656C;margin-top:3px}#wside .sgc{position:static!important;cursor:pointer}#wside .none{color:#8A9096;padding:10px 2px}#wside .sfoot{padding:8px 12px;border-top:1px solid #E3DED3;font-size:11.5px;color:#6A7178}body.wsp #doc .rbody{margin-left:max(16px,calc((100% - var(--col,36em) - 64px - var(--rpw,300px)) / 2));margin-right:var(--rpw,300px)}body.wsp #chips{display:none!important}body.wsp #sgcol{display:none!important}#wwire{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:22}body.focus #bar{display:none!important}body.focus #doc{padding-top:44px}body.focus #mdwrap{padding-top:44px}body.focus #chips,body.focus #wside,body.focus #wwire{display:none!important}#fwc{display:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:30;font:12px system-ui;color:#8A9096;background:rgba(250,248,243,.92);padding:2px 10px;border-radius:9px}body.focus #fwc{display:block}#doc [data-suf*=lemma] a[data-url^="#"]{font:600 .62em ui-monospace,Menlo,monospace;color:#1F5C73;background:#E3EEF2;border-radius:5px;padding:2px 6px;margin-right:6px;text-decoration:none;vertical-align:.18em}
+#wside{position:fixed;right:0;bottom:0;width:var(--rpw,300px);z-index:21;display:none;flex-direction:column;background:#F8F6F1;border-left:1px solid #E3DED3;font:13px/1.45 system-ui;color:#23272B}body.wsp #wside{display:flex}#wside .sf{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:10px 12px 8px}#wside .sf button{border:0;border-radius:99px;padding:2px 9px;font:12px system-ui;background:#EAE6DC;color:#3B434B;cursor:pointer}#wside .sf button.on{background:#1F5C73;color:#fff;font-weight:600}#wside .sf .sp{flex:1}#wside .sf .vw,#chips .vw{background:none!important;border:0!important;color:#5E656C!important;font:12px system-ui;padding:2px 4px!important;cursor:pointer}#wside .sl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:0 12px 12px}#wside .pc{background:#fff;border:1px solid #E3DED3;border-radius:10px;padding:8px 10px;cursor:pointer}#wside .pc:hover{border-color:#C9C1AE}#wside .pc.cm{background:#FFFDF2;border-color:#EAD9A0}#wside .pc.cm.on{border-color:#B8901C;box-shadow:0 0 0 3px rgba(233,210,138,.45)}#wside .pc.res{opacity:.6}#wside .pc.fn.on{border-color:#9CC0CD;box-shadow:0 0 0 3px rgba(156,192,205,.35)}#wside .pc .k{font-size:12px;color:#5E656C;margin-bottom:2px}#wside .pc .an{font-size:12px;color:#8A6A12;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wside .pc .who b{font-weight:600}#wside .pc .who i{font-style:normal;font-size:11.5px;color:#8A9096;margin-left:5px}#wside .pc .tx{white-space:pre-wrap;word-break:break-word}#wside .sgh{font:600 11px system-ui;letter-spacing:.05em;text-transform:uppercase;color:#8A8F94;margin:14px 4px 6px}#wside .pc .tx ins{text-decoration:none;background:#E3F2E5;color:#17451F}#wside .pc .tx del{color:#7A1F12;text-decoration:line-through;background:#FBEAE7}#wside .pc .tx .rcm{font-style:italic;color:#6B665A}#wside .pc .nrep{font-size:12px;color:#5E656C;margin-top:3px}#wside .pc .ft{font-size:12px;color:#5E656C;margin-top:3px}#wside .sgc{position:static!important;cursor:pointer}#wside .none{color:#8A9096;padding:10px 2px}#wside .sfoot{padding:8px 12px;border-top:1px solid #E3DED3;font-size:11.5px;color:#6A7178}body.wsp #doc .rbody{margin-left:max(16px,calc((100% - var(--col,36em) - 64px - var(--rpw,300px)) / 2));margin-right:var(--rpw,300px)}body.wsp #chips{display:none!important}body.wsp #sgcol{display:none!important}#wwire{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:22}body.focus #bar{display:none!important}body.focus #doc{padding-top:8px}body.focus #mdwrap{padding-top:8px}body.focus #chips,body.focus #wside,body.focus #wwire{display:none!important}#fwc{display:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:30;font:12px system-ui;color:#8A9096;background:rgba(250,248,243,.92);padding:2px 10px;border-radius:9px}body.focus #fwc{display:block}#doc [data-suf*=lemma] a[data-url^="#"]{font:600 .62em ui-monospace,Menlo,monospace;color:#1F5C73;background:#E3EEF2;border-radius:5px;padding:2px 6px;margin-right:6px;text-decoration:none;vertical-align:.18em}
 #doc a.xin{color:#1F5C73;text-decoration:underline dotted 1.5px;text-underline-offset:3px}
 #doc [data-warn]::after{content:attr(data-warn);margin-left:10px;font:600 11px system-ui;color:#8A5A12;background:#FBEFD9;border-radius:5px;padding:1px 6px;vertical-align:.25em;white-space:nowrap}
 #xpeek{position:fixed;z-index:64;width:470px;max-width:calc(100vw - 20px);background:#fff;border:1px solid #C9D9DF;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:10px 12px;font:13px/1.5 system-ui;display:none;color:#23272B}#xpeek.on{display:block}
@@ -789,7 +789,7 @@ try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
    quotes, simple lists and notes are typed into directly; the title block, comment threads and Markdown the page does
    not draw (tables, code, …) are fixed pieces that open on a click. The page saves itself a moment after typing stops:
    it sends the blocks in order and the server rewrites only what changed (comment anchors follow the words). */
-let LASTKEY='',D=null,ED=null,SIG='',BODY=null,KNOWN=new WeakSet(),ORIG=new WeakMap(),timer=null,saving=null,again=false,STALE=false;
+let LASTKEY='',D=null,ED=null,SIG='',BODY=null,KNOWN=new WeakSet(),GONE=new WeakSet(),SENT=[],ORIG=new WeakMap(),timer=null,saving=null,again=false,STALE=false;
 function status(t,cls){const s=$('#st');s.textContent=t||'';s.className='st'+(cls?' '+cls:'')}
 function toast(m,uid){const t=$('#toast');t.textContent=m;t.style.display='block';
  if(uid){const b=el('button',null,'Undo');b.onclick=async()=>{const j=await post('/undo/act',{id:uid});if(j.ok){if(document.body.classList.contains('mdmode')){location.reload();return}toast('Undone');await load()}else toast(j.error||'Could not undo')};t.append(b)}
@@ -868,6 +868,7 @@ function editRaw(w,b,draw){w.classList.add('open');w.innerHTML='';const t=el('te
  ok.onclick=e=>{e.stopPropagation();w.classList.remove('open');w.innerHTML='';draw()}}
 function front(b){const w=fixed(b,'front');const draw=()=>{const y=w._md!=null?w._md:b.md;const st=(STAGES||[]).find(x=>x.id===(((/^status:\s*["']?([\w-]+)/m).exec(y)||[])[1]||''));
   w.append(Details.summaryCard(y.replace(/^---\n?|\n?---\s*$/g,''),{stage:st,onDetails:f=>openDetails(f),onYaml:()=>{if(!w.classList.contains('open')){w.innerHTML='';editRaw(w,b,draw)}}}))};
+ w._draw=()=>{w.classList.remove('open');w.innerHTML='';draw()};
  draw();w.classList.toggle('bare',!!w.querySelector('.dt-row.bare')&&!w.querySelector('.dt-ab,.dt-pv'));w.title='The chapter’s details: click to edit them';w.onclick=e=>{if(!w.classList.contains('open')&&!e.target.closest('button'))openDetails()};return w}
 // the chapter's details window (the same one as on the Details page); what was typed is saved first, the text reloads after
 let STAGES=null;fetch(A('/stages')).then(r=>r.json()).then(j=>{STAGES=j.stages||[];const f=BODY&&BODY.querySelector('.wfix.front');if(f&&!f.classList.contains('open')){const b=D.blocks.find(x=>x.kind==='front');if(b){const n=front(b);f.replaceWith(n)}}}).catch(()=>{});
@@ -880,6 +881,7 @@ function bibph(b){const w=fixed(b,'bibph');const x=b.bib;w._b=b;
   const a=el('a',null,'See the list in Read →');a.onclick=e=>{e.preventDefault();e.stopPropagation();seeBib(w)};const m=el('a',null,'Edit as Markdown');m.onclick=e=>{e.preventDefault();e.stopPropagation();editRaw(w,b,draw)};
   const c=el('a',null,'Change what is listed…');c.onclick=e=>{e.preventDefault();e.stopPropagation();bibChooser(w)};
   h.append(a,' · ',c,' · ',m);d.append(t,n,h);w.append(i,d)};
+ w._draw=()=>{w.classList.remove('open');draw()};
  draw();w.title='Where the reference list is printed';return w}
 // no reference-list block in the chapter: pandoc lists every cited work at the end. A card says so, under the
 // Bibliography heading (or at the end), and offers lists by keyword instead.
@@ -943,7 +945,7 @@ function source(b){const w=fixed(b,'src');
   // a pipe table: edited as a table (tabled.js); its bar's Markdown button opens the text as before
   w.classList.remove('tv');w._tab=null;
   if(b.what==='table'&&window.TabEd&&TabEd.parse(md)){w.classList.add('tv');w._tab=TabEd.mount(w,md,{draw:(m,e)=>ED.draw(m,e),mdOf:e=>ED.mdOf(e),
-   onChange:m=>{w._md=m;dirty()},onMarkdown:()=>{w.classList.remove('tv');w.innerHTML='';editRaw(w,b,draw)},locked:()=>document.body.classList.contains('locked')||RO});return}
+   onChange:(m,step)=>{w._md=m;if(step)histStep(dirty);else dirty()},onRemove:()=>tableCut(w),onMarkdown:()=>{w.classList.remove('tv');w.innerHTML='';editRaw(w,b,draw)},locked:()=>document.body.classList.contains('locked')||RO});return}
   // the opening or closing line of a ::: block whose text is typed in between
   w.classList.remove('pv');w.classList.toggle('fence',/^:{3,}[^\n]*$/.test(md));if(w.classList.contains('fence')){w.textContent=/^:+\s*$/.test(md)?'End of block':'Block '+md.replace(/^:+\s*|\s*:*$/g,'').replace(/^\{|\}$/g,'');return}
   w.classList.toggle('toc',TOCB.test(md));if(w.classList.contains('toc')){w.classList.add('pv');w._heads=null;tocDraw(w,md);return}
@@ -952,6 +954,7 @@ function source(b){const w=fixed(b,'src');
   raw(md)};
  const raw=md=>{
   w.append(el('span','lab',{list:'List',table:'Table',div:'Block',code:'Code',html:'HTML',math:'Formula',figure:'Picture',terms:'Definitions',notes:'Notes',quote:'Quotation'}[b.what]||'Markdown'),document.createTextNode(md))};
+ w._draw=()=>{w.classList.remove('open','qv','fence');w.innerHTML='';draw()};
  draw();if(w.classList.contains('tv')){w.onclick=e=>e.stopPropagation();return w}if(!w.title)w.title=b.what==='quote'?'A quotation of several paragraphs: click to edit it as Markdown':'Kept as Markdown text: click to edit';w.onclick=e=>{const a=e.target.closest('a[href]');if(a)e.preventDefault();
   if(a&&w.classList.contains('toc')){const h=xrLocal(a.getAttribute('href'));if(h){scrollTo({top:Math.max(0,scrollY+h.getBoundingClientRect().top-BARH()-18),behavior:'smooth'});return}}
   if(!w.classList.contains('open')){w.classList.remove('qv','fence');editRaw(w,b,draw)}};return w}
@@ -1037,6 +1040,8 @@ function tidy(){[...BODY.childNodes].forEach(n=>{if(n.nodeType===3&&!n.nodeValue
  BODY.querySelectorAll(':scope>.cmk').forEach(w=>{const h=w._host;if(!h||h.parentNode!==BODY){let p=w.previousElementSibling;while(p&&p.classList.contains('wfix'))p=p.previousElementSibling;w._host=p;return}
   let at=h;while(at.nextElementSibling&&at.nextElementSibling!==w&&at.nextElementSibling.classList.contains('cmk')&&at.nextElementSibling._host===h)at=at.nextElementSibling;
   if(at.nextElementSibling!==w)at.after(w)});
+ // a block that undo brought back after the page was saved without it: its number in the file is another block's by now, so it goes in as new
+ [...BODY.children].forEach(e=>{if(e.dataset.n!=null&&GONE.has(e)){if(e.classList.contains('src')){e._md=mdNow(e);e._new=true}delete e.dataset.n;delete e.dataset.sig}});
  const seen=new Set();[...BODY.children].forEach(e=>{if(e.dataset.n!=null&&(!KNOWN.has(e)||seen.has(e.dataset.n))){delete e.dataset.n;delete e.dataset.sig}if(e.dataset.n!=null)seen.add(e.dataset.n)})}
 function items(){tidy();const out=[],els=[];
  [...BODY.children].forEach(e=>{if(e.classList.contains('wfix')){if(e._new&&e._md&&e.dataset.n==null){out.push({md:e._md});els.push([e,e._md]);return}if(!KNOWN.has(e))return;const it={n:+e.dataset.n};if(e._md!=null&&e._md!==ORIG.get(e))it.md=e._md;out.push(it);els.push([e,it.md!=null?it.md:ORIG.get(e)]);return}
@@ -1051,17 +1056,23 @@ function dirty(){if(STALE)return;tocSync();if(!UNDOING)hist();status('');clearTi
 let UNDO=[],REDO=[],CUR=null,LASTH=0,UNDOING=false;
 function caretAt(){const s=getSelection();if(!s.rangeCount||!BODY.contains(s.anchorNode))return null;const b=topOf(s.anchorNode);if(!b)return null;
  const r=document.createRange();r.selectNodeContents(b);r.setEnd(s.anchorNode,s.anchorOffset);return {i:[...BODY.children].indexOf(b),o:r.toString().length}}
-function snap(){const ns=[...BODY.children];return {ns,h:ns.map(n=>n.classList.contains('wfix')?null:n.innerHTML),c:ns.map(n=>n.className),md:ns.map(n=>n._md),sel:caretAt()}}
+// the Markdown of a fixed piece (a table, a picture, ...) as it is on the page now
+function mdNow(n){return n._md!=null?n._md:n.classList.contains('wfix')?ORIG.get(n):undefined}
+function snap(){const ns=[...BODY.children];return {ns,h:ns.map(n=>n.classList.contains('wfix')?null:n.innerHTML),c:ns.map(n=>n.className),md:ns.map(mdNow),sel:caretAt()}}
 function hist(force){if(!BODY)return;const now=Date.now();if(!CUR)CUR=snap();else{if(force||now-LASTH>1000){UNDO.push(CUR);if(UNDO.length>200)UNDO.shift();REDO=[]}CUR=snap()}LASTH=now}
+function histStep(f){LASTH=0;f();LASTH=0}   // a change that is one undo step of its own, however soon it follows another
 function histReset(){UNDO=[];REDO=[];CUR=snap();LASTH=0}
 function restoreSnap(S,from){UNDOING=true;const y0=scrollY;try{
  // where the step changed the text: the first paragraph that differs, and in it the end of the changed words
- let ci=-1,t0='';if(from){for(let i=0;i<S.ns.length;i++){if(S.ns[i]!==from.ns[i]||S.h[i]!==from.h[i]){ci=i;t0=S.ns[i].textContent;break}}if(ci<0&&from.ns.length!==S.ns.length)ci=Math.min(S.ns.length,from.ns.length)-1}
+ let ci=-1,t0='';if(from){for(let i=0;i<S.ns.length;i++){if(S.ns[i]!==from.ns[i]||S.h[i]!==from.h[i]||S.md[i]!==from.md[i]){ci=i;t0=S.ns[i].textContent;break}}if(ci<0&&from.ns.length!==S.ns.length)ci=Math.min(S.ns.length,from.ns.length)-1}
  [...BODY.children].forEach(c=>{if(!S.ns.includes(c))c.remove()});
- S.ns.forEach((n,i)=>{if(BODY.children[i]!==n)BODY.insertBefore(n,BODY.children[i]||null);if(S.h[i]!=null&&n.innerHTML!==S.h[i])n.innerHTML=S.h[i];if(n.className!==S.c[i])n.className=S.c[i];if(S.md[i]!==undefined)n._md=S.md[i]});
+ S.ns.forEach((n,i)=>{if(BODY.children[i]!==n)BODY.insertBefore(n,BODY.children[i]||null);if(S.h[i]!=null&&n.innerHTML!==S.h[i])n.innerHTML=S.h[i];if(!n._draw&&n.className!==S.c[i])n.className=S.c[i];if(S.md[i]!==undefined&&S.md[i]!==mdNow(n)){n._md=S.md[i];if(n._draw)n._draw()}});
+ // the step was in a table: the caret goes to the cell it changed
+ const tb=ci>=0&&BODY.children[ci],k=tb&&tb._tab?from.ns.indexOf(tb):-1;
  let at=S.sel;if(ci>=0&&BODY.children[ci]){const t1=BODY.children[ci].textContent;let p=0;while(p<t0.length&&p<t1.length&&t0[p]===t1[p])p++;let q=0;while(q<t0.length-p&&q<t1.length-p&&t0[t0.length-1-q]===t1[t1.length-1-q])q++;at={i:ci,o:Math.max(p,t1.length-q)}}
  scrollTo(scrollX,y0);
- if(at){const b=BODY.children[at.i];if(b){let left=at.o;const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let t,done=false,r=document.createRange();
+ if(tb&&tb._tab){tb._tab.goTo(k>=0?from.md[k]:null);const q=tb.getBoundingClientRect();if(q.bottom<70||q.top>innerHeight-40)scrollBy(0,q.top-innerHeight/2)}
+ else if(at){if(document.activeElement!==BODY)BODY.focus({preventScroll:true});const b=BODY.children[at.i];if(b){let left=at.o;const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let t,done=false,r=document.createRange();
   while((t=w.nextNode())){if(left<=t.length){r.setStart(t,left);r.collapse(true);done=true;break}left-=t.length}
   if(!done){r.selectNodeContents(b);r.collapse(false)}const s=getSelection();s.removeAllRanges();s.addRange(r);
   /* the page stays where it is unless the changed place is out of sight */
@@ -1074,6 +1085,8 @@ function redoStep(){if(!BODY||document.body.classList.contains('locked'))return;
  const now=snap();const S=REDO.pop();UNDO.push(now);restoreSnap(S,now);CUR=snap();LASTH=0}
 function histKeys(e){if(!(e.metaKey||e.ctrlKey)||e.altKey||e.code!=='KeyZ')return;e.preventDefault();e.stopPropagation();if(e.shiftKey)redoStep();else undoStep()}
 function histInput(e){if(e.inputType==='historyUndo'){e.preventDefault();undoStep()}else if(e.inputType==='historyRedo'){e.preventDefault();redoStep()}}
+// ⌘Z while nothing on the page has the focus (after a click beside the text, a button or a closed window)
+function histAway(e){const t=e.target;if(e.defaultPrevented||!BODY||document.body.classList.contains('mdmode')||(t&&t.closest&&t.closest('input,textarea,select,[contenteditable=true]')))return;histKeys(e)}
 // the app (or, on the web, the connection) is gone for a moment: the words stay in the window and are sent again until they arrive
 let AWAY=false;function noAnswer(again){if(!AWAY)toast('Not saved: the app did not answer. Your words are still here; it keeps trying.');AWAY=true;return setTimeout(again,4000)}
 addEventListener('beforeunload',e=>{let d=0;try{d=top.__desktop}catch(x){}if(AWAY&&!d)e.preventDefault()});   // the desktop window asks through __flush instead
@@ -1082,7 +1095,7 @@ async function save(){clearTimeout(timer);if(STALE||!BODY)return true;if(saving)
  saving=(async()=>{status('Saving…');let j;try{j=await post('/write/doc',{chapter:CFG.chapter,sig:SIG,items:key,mine:MINE})}catch(e){j={ok:false,off:true}}
   if(!j.ok){status('Not saved','err');if(j.stale)staleBar(j);else if(j.off)timer=noAnswer(save);else toast(j.error||'Not saved');return false}
   AWAY=false;SIG=j.sig;mergedBar(j);LASTKEY=JSON.stringify(j.map.filter(Boolean).map(m=>({n:m.n})));
-  els.forEach(([e,md],k)=>{const m=j.map[k];if(!m){delete e.dataset.n;return}e.dataset.n=m.n;e.dataset.sig=m.sig;KNOWN.add(e);ORIG.set(e,md);if(e._md!=null)e._md=md});
+  els.forEach(([e,md],k)=>{const m=j.map[k];if(!m){delete e.dataset.n;return}e.dataset.n=m.n;e.dataset.sig=m.sig;KNOWN.add(e);ORIG.set(e,md)});const on=new Set(els.map(x=>x[0]));SENT.forEach(e=>{if(!on.has(e))GONE.add(e)});on.forEach(e=>GONE.delete(e));SENT=[...on];   // e._md stays: it may have changed while this was being saved
   status('Saved');numberNotes();words();if(j.moved&&j.moved.length)toast(j.moved.length+' comment anchor'+(j.moved.length>1?'s':'')+' moved to follow your edit',j.undo);return true})();
  const r=await saving;saving=null;if(again){again=false;return save()}return r}
 // the file changed elsewhere: with yours put together (a green line), or the same words on both sides (whose to keep?)
@@ -1110,7 +1123,7 @@ let BMX='';async function bibMissing(){const s=$('#bibmiss');if(!s||!BODY)return
  const sh=el('button',null,'Show');sh.type='button';let at=0;sh.onclick=()=>{if(inMd()){mde().showMissing();return}const m=[...BODY.querySelectorAll('.rci.miss')];if(!m.length)return;const c=m[at++%m.length];c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1200)};s.append(sh);
  const x=el('button','x','×');x.type='button';x.title='Hide until the next change';x.onclick=()=>{BMX=same;s.style.display='none'};s.append(x);
  s.style.display='block'}
-function build(){const host=$('#doc');host.innerHTML='';KNOWN=new WeakSet();ORIG=new WeakMap();
+function build(){const host=$('#doc');host.innerHTML='';KNOWN=new WeakSet();GONE=new WeakSet();ORIG=new WeakMap();
  ED=RichEd.mount(host,{md:'',labels:D.labels,imgUrl:s=>/^([a-z][\w+.-]*:|\/)/i.test(s)?s:A('/project-file?path='+encodeURIComponent(s)),multi:true,allowNote:false,search,fnLabel:k=>'*',
   editEntry:(k,done)=>BibEd.modal({key:k,onSaved:r=>setTimeout(async()=>{if(r&&r.recited&&r.recited.n){await load();return}if(done)await done();bibMissing()},450)}),newEntry:(q,done)=>BibEd.modal({new:true,q:q||'',onSaved:r=>done(r.key)})});
  BODY=ED.body;BODY.innerHTML='';BODY.dataset.ph='Start writing…';
@@ -1127,7 +1140,7 @@ function build(){const host=$('#doc');host.innerHTML='';KNOWN=new WeakSet();ORIG
  blk('quote','Block quotation',()=>style(cur()==='quote'?'p':'quote'));
  ED.lead.append(el('span','sep'));
  const ci=ED.bar.querySelector('button[data-fmt=cite]');const nb=ED.button({icon:'note'},'Footnote (⌥⌘F): one at the cursor',newNote);nb.dataset.fmt='fn';ci.before(nb);
- const tb=ED.button({icon:'table'},'Table: a new one after this paragraph',()=>table());ci.after(tb);
+ const tb=ED.button({icon:'table'},'Table: a new one at the cursor',()=>table());ci.after(tb);
  let notesH=false,HOST=null,PARA=null;
  let lst=false;D.blocks.forEach(b=>{b.inlist=lst;if(!['comment','hidden'].includes(b.kind)&&b.what!=='comment')lst=b.what==='list'||(lst&&/^ {2}/.test(b.md))});
  D.blocks.forEach((b,ix)=>{if(b.kind==='note'&&!notesH&&D.blocks.slice(ix).every(x=>['note','comment','hidden'].includes(x.kind))){const h=el('div','notes-h wfix','Notes');h.contentEditable='false';BODY.append(h);notesH=true}
@@ -1136,7 +1149,7 @@ function build(){const host=$('#doc');host.innerHTML='';KNOWN=new WeakSet();ORIG
  if(!BODY.children.length||![...BODY.children].some(e=>!e.classList.contains('wfix')))BODY.append(el('p'));
  autoBib();
  if(!notesH&&BODY.querySelector('.fnote')){const h=el('div','notes-h wfix','Notes');h.contentEditable='false';BODY.append(h)}
- mathDraw();numberNotes();words();LASTKEY=JSON.stringify(items().out);sugCards();applyView(VW);histReset();
+ SENT=[...BODY.children];mathDraw();numberNotes();words();LASTKEY=JSON.stringify(items().out);sugCards();applyView(VW);histReset();
  BODY.addEventListener('input',()=>{noteSync();dirty();syncStyle();relayout()});
  BODY.addEventListener('click',e=>{const f=e.target.closest('.rfn');if(f){e.preventDefault();e.stopPropagation();toNote(f.dataset.key,f);return}
   // three clicks: the whole paragraph, past note marks and citations
@@ -1147,11 +1160,11 @@ function build(){const host=$('#doc');host.innerHTML='';KNOWN=new WeakSet();ORIG
  BODY.addEventListener('mouseup',ev=>{if(ev.target.closest&&ev.target.closest('.cmk'))return;setTimeout(()=>{const s=getSelection();if(!s.isCollapsed||!s.rangeCount)return;
   const w=$$('#doc .cmk').find(w=>w._r&&w._r.isPointInRange&&(()=>{try{return w._r.isPointInRange(s.anchorNode,s.anchorOffset)&&!w._r.collapsed}catch(x){return false}})());
   if(w){const pop=document.body.classList.contains('wcp');closeCards(w);if(pop)w.classList.add('pop');cardOn(w,true)}else if(CMON||BODY.querySelector('.cmk.pop'))closeCards()},0)});
- BODY.addEventListener('keydown',histKeys,true);BODY.addEventListener('beforeinput',histInput,true);BODY.addEventListener('keydown',keys);BODY.addEventListener('beforeinput',sugInput);
+ BODY.addEventListener('keydown',histKeys,true);BODY.addEventListener('beforeinput',histInput,true);BODY.addEventListener('keydown',keys);BODY.addEventListener('paste',tablePaste,true);BODY.addEventListener('beforeinput',sugInput);
  BODY.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('.rcmt');if(k){e.preventDefault();e.stopPropagation();cmtPop(k)}},true);
  BODY.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-url^="#"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();e.stopPropagation();xrPop(a)},true);
  BODY.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('ins.sug,del.sug');if(!x||!getSelection().isCollapsed||document.body.classList.contains('locked'))return;
-  const c=document.body.classList.contains('wcm')&&$$('#sgcol .sgc').find(c=>c._g.els.includes(x));if(c)sugSel(c._g,false);else sugPop(x)});if(!build.once){build.once=1;document.addEventListener('selectionchange',syncStyle)}}
+  const c=document.body.classList.contains('wcm')&&$$('#sgcol .sgc').find(c=>c._g.els.includes(x));if(c)sugSel(c._g,false);else sugPop(x)});if(!build.once){build.once=1;document.addEventListener('selectionchange',caretKeep);document.addEventListener('keydown',histAway);document.addEventListener('selectionchange',syncStyle)}}
 // ---- as in Word: deleting a note's mark deletes its text, and deleting a note's text (the whole note) deletes its mark.
 // Cut and paste: the text is kept aside while the mark is gone and comes back with the pasted mark.
 let NS=null;const NSTASH=new Map();
@@ -1252,7 +1265,12 @@ function keys(e){if(e.key==='Enter'&&!e.metaKey){const s=getSelection();const x=
  if(e.key==='Enter'&&!e.metaKey&&!e.shiftKey&&EMODE!=='suggest'){const p=curBlock();if(p&&p.tagName==='P'&&/^-{3,}$/.test(ED.mdOf(p).trim())){e.preventDefault();
   const w=source({kind:'source',what:'rule',md:'---'});w._new=true;w._md='---';if(p.dataset.n!=null&&KNOWN.has(p)){w._new=false;adopt(p,w)}else delete w.dataset.n;const n=el('p');n.append(el('br'));p.replaceWith(w,n);caretTo(n,0);dirty();return}}
  if(e.metaKey&&e.altKey&&/^Digit[0-3]$/.test(e.code)){e.preventDefault();setStyle(e.code==='Digit0'?'p':'h'+e.code[5]);return}
- if(e.metaKey&&e.altKey&&e.code==='KeyM'){e.preventDefault();openComment()}}
+ if(e.metaKey&&e.altKey&&e.code==='KeyM'){e.preventDefault();openComment();return}
+ // Backspace right after a table, or Delete right before it: the table is chosen first, and a second press removes it
+ if((e.key==='Backspace'||e.key==='Delete')&&!e.metaKey&&!e.altKey&&!e.ctrlKey){const s=getSelection(),b=curBlock();if(!b||!s.isCollapsed||b.classList.contains('wfix'))return;const back=e.key==='Backspace';
+  let x=back?b.previousElementSibling:b.nextElementSibling;while(x&&x.classList.contains('cmk'))x=back?x.previousElementSibling:x.nextElementSibling;if(!x||!x._tab)return;
+  const r=document.createRange();r.selectNodeContents(b);if(back)r.setEnd(s.anchorNode,s.anchorOffset);else r.setStart(s.anchorNode,s.anchorOffset);
+  if(r.toString().replace(/\u200b/g,'')||r.cloneContents().querySelector('.rfn,.rci,.rraw,img'))return;e.preventDefault();x._tab.select()}}
 // ---- footnotes: the mark in the text, the note at the end
 function toNote(key,from){const n=[...BODY.querySelectorAll('.fnote')].find(x=>x.dataset.key===key);if(!n){toast('This note has no text yet: it is not in the file');return}
  n.classList.remove('col');const margin=document.body.classList.contains('wfm');
@@ -1847,11 +1865,27 @@ function xrPop(a){const p=$('#sugpop');p.innerHTML='';xpHide();const u=a.dataset
    numberNotes();dirty()});
   b('Change…','ok',()=>xref(xrRange(a)))}
  p.append(r);const q=a.getBoundingClientRect();p.style.display='block';p.style.left=Math.max(8,Math.min(q.left+scrollX,innerWidth-p.offsetWidth-12))+'px';p.style.top=(q.bottom+scrollY+6)+'px'}
+// the last place of the caret in the text: a click in the table picker, or the menu bar, takes the caret away
+let CARET=null;function caretKeep(){const s=getSelection();if(s.rangeCount&&BODY&&BODY.contains(s.anchorNode))CARET=s.getRangeAt(0).cloneRange()}
+function caretBlock(){if(!CARET||!BODY.contains(CARET.startContainer))return null;const n=CARET.startContainer;return n===BODY?BODY.children[Math.min(CARET.startOffset,BODY.children.length-1)]||null:topOf(n)}
+// a table at the caret: in place of an empty line (which stays below it), before a paragraph the caret is at the start of, otherwise after the paragraph
+function tableAt(md){caretKeep();let b=caretBlock();
+ if(b&&/\b(fnote|fgrp|notes-h)\b/.test(b.className)){const n=CARET.startContainer,f=(n.nodeType===1?n:n.parentElement).closest('.fnote'),m=f&&BODY.querySelector('.rfn[data-key="'+CSS.escape(f.dataset.key)+'"]');b=m?topOf(m):null}   // in a note: at the paragraph it is on
+ if(!b){toast('Click in the text where the table goes, then try again');return false}
+ const w=source({kind:'source',what:'table',md});delete w.dataset.n;delete w.dataset.sig;w._new=true;w._md=md;
+ const r=document.createRange();r.selectNodeContents(b);let start=false;if(b.contains(CARET.startContainer)&&!b.classList.contains('wfix')){r.setEnd(CARET.startContainer,CARET.startOffset);start=!r.toString().replace(/\u200b/g,'')&&!r.cloneContents().querySelector('.rfn,.rci,.rraw,img')}
+ histStep(()=>{if(start)b.before(w);else{let at=b;while(at.nextElementSibling&&at.nextElementSibling.classList.contains('cmk'))at=at.nextElementSibling;at.after(w);
+   const x=w.nextElementSibling;if(!x||x.tagName!=='P'){const p=el('p');p.append(el('br'));w.after(p)}}   // somewhere to go on typing
+  numberNotes();dirty();relayout()});return w}
+function tableCut(w){if(document.body.classList.contains('locked')||!w.isConnected)return;const ok=x=>x&&!x.classList.contains('wfix')&&!/\b(fnote|fgrp)\b/.test(x.className);
+ let to=w.nextElementSibling,end=0;while(to&&!ok(to))to=to.nextElementSibling;if(!to||/^H[1-6]$/.test(to.tagName)){let p=w.previousElementSibling;while(p&&!ok(p))p=p.previousElementSibling;if(p){to=p;end=1e9}}
+ histStep(()=>{if(!to){to=el('p');to.append(el('br'));w.after(to)}w.remove();noteSync();numberNotes();BODY.focus({preventScroll:true});caretTo(to,end);dirty();relayout()})}
+// a pipe table that is pasted (one cut or copied here, or from a Markdown file) comes in as a table
+function tablePaste(e){const t=e.target&&e.target.nodeType===1?e.target:e.target&&e.target.parentElement;if(!e.clipboardData||(t&&t.closest('.wfix,.fnote'))||!window.TabEd)return;
+ const x=e.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n').trim();if(!/^\|/.test(x)||!TabEd.parse(x))return;e.preventDefault();e.stopPropagation();const w=tableAt(x);if(w&&w._tab)w._tab.goTo(null)}
 function table(){const md=document.body.classList.contains('mdmode');
  XRef.table($('#bar'),t=>{if(md){const ta=$('#md');const p=ta.selectionEnd,v=ta.value,e=v.indexOf('\n\n',p);const at=e<0?v.length:e;ta.setSelectionRange(at,at);mde().insert('\n\n'+t+(e<0?'\n':''));return}
-  const s=getSelection();let b=s.rangeCount&&BODY.contains(s.anchorNode)?topOf(s.anchorNode):null;const w=el('div','wfix src');w.contentEditable='false';w._new=true;w._md=t;
-  if(b)b.after(w);else BODY.append(w);const at=[...BODY.children].indexOf(w);
-  save().then(()=>load()).then(()=>{const n=BODY.children[at];if(n&&n._tab)n._tab.focus(0,0);toast('Table added: type in its cells; Tab and Enter move between them')})})}
+  const w=tableAt(t);if(w&&w._tab){w._tab.focus(0,0);toast('Table added: type in its cells; Tab and Enter move between them')}})}
 if(RO)document.body.classList.add('locked');modeHint();
 
 load().then(()=>{const p=cameFrom();if(/[?&]view=md\b/.test(location.search)){window._mdGo=p;document.querySelector('#vseg button[data-v=md]').click()}   // opened straight into Markdown: the place the Text view was at

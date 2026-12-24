@@ -10,7 +10,7 @@
     python3 volume.py app                 the dashboard in your browser: statuses, what changed, sync
 
 Nothing here is specific to one volume: the repository URL, the folder and the branch are asked for (or given as
-options) on first setup, and every volume is remembered in ~/.config/volume-editor/config.json. Standard library only,
+options) on first setup, and every volume is remembered in ~/.config/suntagma/config.json. Standard library only,
 so it runs before anything else is installed.
 """
 from __future__ import annotations
@@ -25,9 +25,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import appfolder as AF
 import paths as P
 
-CONFIG = Path(os.environ.get("VOLUME_APP_CONFIG") or Path.home() / ".config" / "volume-editor" / "config.json")
+CONFIG = AF.config_file()
 # what `sync --commit` stages without --all: the volume's own content, not scripts or stray files
 CONTENT = ["chapters", "bib", "sent", "style", "docs", "project.yaml", "README.md", ".gitattributes", "TODO.md"]
 

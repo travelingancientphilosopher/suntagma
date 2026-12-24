@@ -1880,7 +1880,7 @@ def merge_docx_into_text(docx_path: Path, md_text: str, existing_text: str | Non
 
 CENTER_OPEN = "::: center"
 _CENTER_FIRST = re.compile(r"^:{3,}[ \t]*(?:center|\{\.center\}|\{custom-style=\"Centered\"\})[ \t]*$")
-_CENTER_SKIP_STYLES = ("heading", "title", "subtitle", "author", "date", "abstract", "chaptermeta",
+_CENTER_SKIP_STYLES = ("heading", "title", "subtitle", "author", "affiliation", "date", "abstract", "chaptermeta",
                        "chapter meta", "toc", "header", "footer", "bibliography", "compact", "caption",
                        "table", "figure", "acknowledg")
 _NOT_WRAPPABLE = re.compile(r"(?::{3,}|\||!\[|[-*+]\s|\d+[.)]\s|<|#|>|\s*[+=-]{3,}|\[\^)")

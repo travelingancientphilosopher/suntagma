@@ -10,7 +10,7 @@ nothing else has to know about it. One export can still use another style: `make
     python3 scripts/common/csl.py current
     python3 scripts/common/csl.py apply style/chicago-author-date.csl
     python3 scripts/common/csl.py fetch apa                # add a style from the Zotero style repository (needs internet)
-    python3 scripts/common/csl.py fetch apa --shelf        # ... to the app's styles, for every project (~/.config/volume-editor/csl)
+    python3 scripts/common/csl.py fetch apa --shelf        # ... to the app's styles, for every project (~/.config/suntagma/csl)
     python3 scripts/common/csl.py shelf                    # the styles every project can use (the app's and the ones added)
 
 Only in-text styles (author-date, numeric, ...) work with the pipeline: the footnotes are written by hand, and
@@ -49,9 +49,10 @@ def info(path: Path) -> dict:
 
 
 # Styles every project can use without fetching: the ones that come with the app (engine/csl/: author-date styles
-# common in the humanities) and the ones added in the app's own settings (~/.config/volume-editor/csl/). "Use this"
+# common in the humanities) and the ones added in the app's own settings (~/.config/suntagma/csl/). "Use this"
 # copies one into the project's style/, so the project still builds on its own and for everyone who syncs it.
-SHELVES = [Path(__file__).resolve().parents[2] / "csl", Path.home() / ".config" / "volume-editor" / "csl"]
+_SETTINGS = [Path.home() / ".config" / n for n in ("suntagma", "volume-editor")]      # the second: its name until December 2026
+SHELVES = [Path(__file__).resolve().parents[2] / "csl", next((d for d in _SETTINGS if d.is_dir()), _SETTINGS[0]) / "csl"]
 
 
 def shelf() -> list[Path]:

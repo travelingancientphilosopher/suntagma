@@ -67,6 +67,14 @@ class PanelAndFocus(unittest.TestCase):
         self.assertIn("'focus' in d", WR.PAGE)
         self.assertIn("'focus' in e.data", (APP / "facing.py").read_text(encoding="utf-8"))
 
+    def test_focus_keeps_the_top_strip_clear(self):
+        # the Mac's window buttons and Exit Focus sit in an empty strip; the page starts below it, and no page keeps a row there
+        src = (APP / "shell.py").read_text(encoding="utf-8")
+        self.assertIn("#app.focus{grid-template-rows:40px auto 1fr}#app.focus .vf{grid-column:2;grid-row:2/4}", src)
+        self.assertIn("top:0;height:40px;z-index:69", src)      # the drag area covers the strip, not the page's buttons
+        self.assertIn("body.rv2.focus #rebar{display:none}", (APP / "reader.py").read_text(encoding="utf-8"))
+        self.assertIn("body.focus #bar{display:none!important}", WR.PAGE)
+
     def test_desktop_resizes_the_window(self):
         rs = (APP / "desktop" / "src-tauri" / "src" / "main.rs").read_text(encoding="utf-8")
         self.assertIn('"/desktop/focus"', rs)

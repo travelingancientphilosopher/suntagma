@@ -24,7 +24,10 @@ Para/Plain block that immediately follows
   - a Table -> "After Table" (no indent, plus space above, so the text does
     not run up against the table's last row)
 
-leaving every other paragraph as plain "Body Text".
+and says "Body Text" on every other running paragraph. That has to be said:
+pandoc has a "First Paragraph" of its own, for the first paragraph after a
+heading, quote, table or list that carries no style yet. Styling only the
+first one here handed pandoc's to the second, which then lost its indent.
 ]]
 
 local function is_quote_like(block)
@@ -45,6 +48,21 @@ end
 -- with text (no heading) is set flush too.
 local HEAD_STYLES = { ["Author"] = true, ["Affiliation"] = true, ["Chapter Meta"] = true,
                       ["Abstract Title"] = true, ["Abstract"] = true }
+
+local function body_text(block)
+  return pandoc.Div(block, pandoc.Attr("", {}, {{"custom-style", "Body Text"}}))
+end
+
+-- the running paragraphs inside a div without a style of its own (a language, a tracked change)
+local function plain_div(div)
+  if div.attr.attributes["custom-style"] or div.identifier == "contents" or div.identifier:match("^refs") then return div end
+  local out = pandoc.Blocks({})
+  for _, b in ipairs(div.content) do
+    out:insert(b.t == "Para" and body_text(b) or b.t == "Div" and plain_div(b) or b)
+  end
+  div.content = out
+  return div
+end
 
 local function process(blocks)
   local out = {}
@@ -77,6 +95,8 @@ local function process(blocks)
     else
       -- Any other block (list, div, ...) ends the "right after"
       -- window even if it's not itself a paragraph.
+      if block.t == "Para" then block = body_text(block)
+      elseif block.t == "Div" then block = plain_div(block) end
       table.insert(out, block)
       pending_style = nil
     end

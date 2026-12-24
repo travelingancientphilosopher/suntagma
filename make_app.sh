@@ -4,7 +4,7 @@
 #     bash make_app.sh                     # puts Suntagma.app in ~/Applications
 #     bash make_app.sh /some/folder        # ... or wherever you like
 #
-# The app is a thin launcher that points at THIS folder (the volume-editor checkout), so `git pull` here updates it;
+# The app is a thin launcher that points at THIS folder (the app's own), so `git pull` here updates it;
 # build it again only if you move the folder. It is not code-signed: it was made on this computer, so it
 # opens normally here. On another Mac (if you copy the .app over) macOS asks once: right-click the app, choose
 # Open, confirm.

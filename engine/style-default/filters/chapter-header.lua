@@ -146,7 +146,7 @@ local function running_head(meta)
     local raw = meta.author
     if raw ~= nil then
       local entries = (field(raw, "name") ~= nil) and { raw } or raw
-      if type(raw) == "table" and raw.t == "MetaInlines" or type(raw) == "string" then entries = { raw } end
+      if pandoc.utils.type(raw) == "Inlines" or type(raw) == "string" then entries = { raw } end
       for _, a in ipairs(entries) do
         local nm_meta = field(a, "name")
         names[#names + 1] = last_name(pandoc.utils.stringify(nm_meta ~= nil and nm_meta or a))
@@ -392,6 +392,7 @@ function Pandoc(doc)
   end
 
   local header_blocks = {}
+  local titled = meta.title ~= nil
 
   local people = normalise_authors(meta)
   local aff_lines, names_in_lines = affiliation_lines(people)
@@ -434,7 +435,7 @@ function Pandoc(doc)
     end
     local names = {}
     if meta.author ~= nil then
-      if meta.author.t == "MetaList" or (#meta.author > 0 and meta.author.t == nil) then
+      if pandoc.utils.type(meta.author) == "List" then       -- one name, not in a list, is its words
         for _, a in ipairs(meta.author) do names[#names + 1] = tex(inl_of(a)) end
       else
         names[1] = tex(inl_of(meta.author))
@@ -443,6 +444,7 @@ function Pandoc(doc)
     if #names > 0 and not names_in_lines then
       parts[#parts + 1] = "\\vspace{8pt}{\\itshape\\fontsize{13}{15.6}\\selectfont " .. table.concat(names, ", ") .. "\\par}"
     end
+    if #names > 0 and names_in_lines then parts[#parts + 1] = "\\vspace{8pt}" end      -- as far from the title as one name is
     if meta.stamp ~= nil then       -- `stamp:` (assemble_volume.py --stamp): when this copy was generated, small and italic
       parts[#parts + 1] = "\\vspace{7pt}{\\itshape\\fontsize{10}{12}\\selectfont " .. tex(inl_of(meta.stamp)) .. "\\par}"
       meta.stamp = nil
@@ -525,6 +527,8 @@ function Pandoc(doc)
       .. '<w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr></w:p>'))
   end
 
+  local bare = FORMAT:match("latex") and titled and not (chapnum or part) and not abstract and meta["provisional-note"] == nil
+
   -- `keywords:` (a list, or one line "a; b"): "Keywords: a; b" under the abstract, in the abstract's own style.
   -- doc.meta.keywords stays, so pandoc also puts them in the PDF's and the Word file's document properties.
   local kwords = {}
@@ -571,6 +575,9 @@ function Pandoc(doc)
     -- Built our own copy above in the right position; stop pandoc's
     -- writer from also auto-emitting one before the body blocks.
     doc.meta.abstract = nil
+  end
+  if bare and not kw_para then                      -- nothing between the names and the text: some air
+    table.insert(header_blocks, pandoc.RawBlock("latex", "\\vspace{12pt}"))
   end
   if kw_para then                                   -- keywords without an abstract: the same block, on its own
     if is_docx() then

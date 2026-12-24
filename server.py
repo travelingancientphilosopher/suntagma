@@ -39,6 +39,7 @@ import wording as WD
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bibpages as B  # noqa: E402
+import appfolder as AF  # noqa: E402
 import engine as E  # noqa: E402
 import chapterpage as CP  # noqa: E402
 import seen as SN  # noqa: E402
@@ -153,6 +154,7 @@ def tool_env(root: Path | None) -> dict:
                PATH=os.pathsep.join(path + [p for p in extra if p not in path and os.path.isdir(p)]))
     if root:
         env["VOLUME_ROOT"] = str(root)
+        AF.old_name_for(root)
     env["ENGINE"] = str(E.ensure_link())
     return env
 
@@ -655,7 +657,7 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/static/richedit.js":
                 return self._send(200, (Path(__file__).parent / "richedit.js").read_bytes(), "application/javascript; charset=utf-8")
             if u.path == "/api/ping":
-                return self._json({"app": "volume-editor", "pid": os.getpid()})
+                return self._json({"app": "suntagma", "pid": os.getpid()})
             if u.path == "/new/open":                     # after a New project job: open what it made
                 import newproject as NP
                 return self._send(302, NP.opened((q.get("job") or [""])[0]).encode())
@@ -1339,13 +1341,14 @@ class Handler(BaseHTTPRequestHandler):
 def _is_ours(port: int) -> bool:
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/ping", timeout=1.5) as r:
-            return json.loads(r.read()).get("app") == "volume-editor"
+            return json.loads(r.read()).get("app") in ("suntagma", "volume-editor")      # the second: an app from before the change of name
     except Exception:  # noqa: BLE001
         return False
 
 
 def serve(port: int = 8765, root: str | None = None, open_browser: bool = True, window: bool = False) -> None:
     global ROOT_OVERRIDE, PORT, SRV
+    AF.move()
     ROOT_OVERRIDE = Path(root).expanduser().resolve() if root else None
     try:
         import updater as _UP

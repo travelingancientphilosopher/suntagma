@@ -82,7 +82,7 @@ def contents_styles(styles):
         pf.line_spacing_rule = WD_LINE_SPACING.SINGLE
         pf.first_line_indent = Cm(0)
         pf.left_indent = Cm(0.8 * (n - 1))
-        pf.space_before = Pt(4 if n == 1 else 0)
+        pf.space_before = Pt(0)
         pf.space_after = Pt(3)
 
 

@@ -57,7 +57,20 @@ PAPER = {
     "b5": ("B5 (176 × 250 mm)", "paperwidth=176mm,paperheight=250mm,top=2.3cm,bottom=2.5cm,inner=2.4cm,outer=2cm"),
 }
 SIZES = {"": "As the house style", "10pt": "10 pt", "11pt": "11 pt", "12pt": "12 pt"}
-BIBS = {"": "As in the chapter", "one": "One list", "none": "Left out"}
+BIBS = {"": "Grouped as in the chapter", "one": "One combined list", "none": "No bibliography"}
+BIB_SAY = {"one": "references in one list", "none": "no bibliography"}      # in the name of an export and on the closed Text group
+
+
+BIB_HELP = ("<p><b>Grouped as in the {0}</b>: the reference list as you set it up, with its sections if it has them (Primary Sources, Secondary Literature…).</p>"
+            "<p><b>One combined list</b>: those sections are put together in one alphabetical list.</p>"
+            "<p><b>No bibliography</b>: the list is left out; the citations in the text stay.</p>"
+            "<p>Only this PDF changes, not the {0}. With a single list, the first two give the same.</p>")
+
+
+def _bib_options(S, paper: bool) -> str:
+    names = {**BIBS, **({"": "Grouped as in the paper"} if paper else {})}
+    say = {k: f' data-say="{x[0].upper() + x[1:]}"' for k, x in BIB_SAY.items()}
+    return "".join(f"<option value='{k}'{say.get(k, '')}>{S.e(x)}</option>" for k, x in names.items())
 
 
 def bib_mode(text: str, mode: str) -> str:
@@ -121,6 +134,8 @@ def _custom_pdf(root: Path, cid: str, csl: str, noabstract: bool, paper: str, si
     if geo:
         (d / f"{cid}-page.tex").write_text("\\geometry{" + geo + "}\n", encoding="utf-8")
         cmd += ["-H", f"build/layout/{cid}-page.tex"]
+    if bib == "none":                                   # without this, citeproc puts the list at the end of a text that has no place for it
+        cmd += ["-M", "suppress-bibliography=true"]
     if noabstract:
         cmd += ["-M", "noabstract=true"]
     (root / "build" / "pdf").mkdir(parents=True, exist_ok=True)
@@ -134,7 +149,7 @@ def command(root: Path, cid: str, fmt: str, aud: str, tracked: bool, csl: str, n
         raise ValueError("unknown export")
     out = _out(cid, fmt, aud, tracked)
     if fmt == "pdf" and (paper or size or bib) and (root / "style" / "defaults" / "pdf.yaml").exists():
-        bits = [PAPER[paper][0].split(" (")[0] if paper else "", SIZES[size] if size else "", "references " + BIBS[bib].lower() if bib else ""]
+        bits = [PAPER[paper][0].split(" (")[0] if paper else "", SIZES[size] if size else "", BIB_SAY.get(bib, "")]
         return _custom_pdf(root, cid, csl, noabstract, paper, size, bib), out, "PDF (" + ", ".join(b for b in bits if b) + f") — {cid}"
     import templates as TP
     tpl = TP.defaults_dir(root, cid, csl)                     # a PDF or Word template chosen for the volume or the chapter
@@ -456,7 +471,9 @@ def page(S, v: dict, cid: str) -> tuple[int, bytes]:
             + grp("type", "Type", f"<div class=pgs>{PG['font']}{PG['size']}{PG['footnotes']}{PG['line']}{FONT_NOTE}</div>")
             + READ_HTML
             + grp("text", "Text", f"<label class=fld><span>Citations</span><select id=csl><option value=''>The {'paper' if paper else 'volume'}’s style ({S.e(Path(cur).stem)})</option>{copts}</select></label>"
-                  f"<div id=pdfopts><label class=fld><span>References</span><select id=bibm>{''.join(f'<option value={k!r}>{S.e(x)}</option>' for k, x in {**BIBS, **({'': 'As in the paper'} if paper else {})}.items())}</select></label></div>"
+                  f"<div id=pdfopts><label class=fld><span>References</span><select id=bibm>{_bib_options(S, paper)}</select>"
+                  "<button type=button id=bibi class=ib aria-expanded=false aria-controls=bibnote aria-label='What the choices for References mean' title='What these mean'>i</button></label>"
+                  f"<div id=bibnote class=by hidden>{BIB_HELP.format('paper' if paper else 'chapter')}</div></div>"
                   "<label class=chk><input type=checkbox id=noabs> Leave out the abstract and keywords</label>")
             + grp("look", "Look and templates", f"<div id=look class=any><div class=by style='margin-bottom:4px'>Look: {S.e(look_now)}</div><a href='/looks?chapter={S.e(cid)}'>Choose a look, with previews…</a></div>"
                   "<div id=tpl><div id=tplrows class=by>…</div><p id=tplnote class=by></p></div>")
@@ -534,6 +551,7 @@ PV_HTML = (
 CSS = """
 #fmt{display:flex;flex-direction:column;gap:6px}#fmt .fr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#fmt .fr>span{width:52px;font-size:12px;color:#6A7178}
 #fmt button{border:1px solid #D6CFC0;background:#fff;border-radius:99px;padding:4px 11px;font:12.5px system-ui;color:#23272B;cursor:pointer;min-height:0}#fmt button.on{background:#1F5C73;border-color:#1F5C73;color:#fff;font-weight:600}
+#set .ib{flex:0 0 18px;width:18px;height:18px;min-height:0;padding:0;border:1px solid #A9B1B7;border-radius:50%;background:transparent;color:#5E656C;font:italic 600 12px/16px Georgia,serif;cursor:pointer}#set .ib:hover,#set .ib[aria-expanded=true]{border-color:#1F5C73;color:#1F5C73}#bibnote p{margin:0 0 5px}
 #fopts:empty{display:none}#fopts,.gb,.pgs,#pdfopts{display:flex;flex-direction:column;gap:7px}
 #pvbody pre.src{margin:0;flex:1;overflow:auto;background:#1F2428;color:#D7DADC;font:12.5px/1.55 ui-monospace,Menlo,monospace;padding:18px 20px;white-space:pre-wrap;border-radius:8px}
 .grp{border-top:1px solid #E3DED3}#groups{border-bottom:1px solid #E3DED3}
@@ -556,7 +574,7 @@ html,body{height:100%;overflow:hidden}#lay{display:flex;height:100vh;align-items
 .fld{display:flex;font-family:inherit}.fld span{color:#4A5158}.fld select,.fld input{font-family:inherit}
 .chk{display:flex;gap:8px;align-items:center}.chk input{width:auto}
 .go{flex:none;display:flex;flex-direction:column;gap:7px;padding:12px 18px;border-top:1px solid #E3DED3;background:#F3F0E8;font-size:13px}.go button{min-height:36px}.go #last b{overflow-wrap:anywhere}
-#recent>summary{cursor:pointer;font-size:13px;color:#4A5158}#recent>summary span{color:#A33B0E}#recent .rl{max-height:min(210px,28vh);overflow-y:auto;overscroll-behavior:contain;margin-top:5px}
+#recent>summary{cursor:pointer;font-size:13px;color:#4A5158}#recent>summary span{color:#A33B0E}#recent .rl{max-height:min(178px,28vh);overflow-y:auto;overscroll-behavior:contain;margin-top:5px}
 #recent .rf{padding:6px 0;border-top:1px solid #E3DED3;font-size:13px}#recent .rf b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#recent .rf div{display:flex;gap:8px;color:#5E656C;font-size:12.5px}#recent .rf .err{color:#A33B0E}
 #last a{font-weight:600}#last .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px}
 .doccard{margin:12vh auto auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px;text-align:center;max-width:360px}.doccard .by{font-size:13px}.doccard .row{display:flex;gap:8px}
@@ -683,6 +701,7 @@ $$('#fmt button').forEach(b=>b.onclick=()=>{FMT=b.dataset.f;save();if($('#fnote'
 if(!CFG.book){if(!$('#caud option[value="'+AUD+'"]'))AUD='press';   // a choice this kind of project does not offer
  $('#caud').onchange=e=>{AUD=e.target.value;save();draw()};$('#ctr').onchange=e=>{TR.on=!!e.target.value;if(TR.on){TR.since=e.target.value;TR.mine=true}draw()}}
 PO.paper='';PO.size='';      // page size and text size are now the project's "Page and type", not a one-off choice
+{const b=$('#bibi');if(b)b.onclick=()=>{const n=$('#bibnote');n.hidden=!n.hidden;b.setAttribute('aria-expanded',!n.hidden)}}
 [['#bibm','bib']].forEach(([s,k])=>{const e=$(s);e.value=PO[k]||'';e.onchange=()=>{PO[k]=e.value;save()}});
 // Page and type: project.yaml `page:` for both outputs, or for the PDF or Word only (layout.page_save)
 let PG=null,PGW='page';   // 'page': both outputs; 'pdf' / 'word': the one shown in Output only
@@ -693,7 +712,7 @@ function groups(){$$('.grp').forEach(g=>{const b=g.querySelector('.gb'),said=[];
   g.style.display=[...b.querySelectorAll('.fld,.chk,.any,.four,#tpl,#pgtbox')].some(e=>UP(e,b))?'':'none';
   b.querySelectorAll('.fld,.chk').forEach(f=>{if(!UP(f,b))return;const c=f.querySelector('select,input'),lab=(f.dataset.say||f.querySelector('span')&&f.querySelector('span').textContent||f.textContent).trim();if(!c||c.id==='pgsame')return;
    if(c.type==='checkbox'){if(c.dataset.r?!c.checked:c.checked)said.push(c.dataset.r?'No contents list':lab)}
-   else if(c.tagName==='SELECT'){const usual=c.dataset.r?({font:'serif',size:'m',width:'m',notes:'section'})[c.dataset.r]:c.options[0]&&c.options[0].value;if(c.value!==usual&&c.selectedIndex>=0)said.push(lab+' '+c.selectedOptions[0].textContent.replace(/ \(.*\)$/,'').replace(/^[A-Z](?=[a-z])/,x=>x.toLowerCase()))}
+   else if(c.tagName==='SELECT'){const usual=c.dataset.r?({font:'serif',size:'m',width:'m',notes:'section'})[c.dataset.r]:c.options[0]&&c.options[0].value;if(c.value!==usual&&c.selectedIndex>=0)said.push(c.selectedOptions[0].dataset.say||lab+' '+c.selectedOptions[0].textContent.replace(/ \(.*\)$/,'').replace(/^[A-Z](?=[a-z])/,x=>x.toLowerCase()))}
    else if(c.value.trim())said.push(c.dataset.k==='font'?c.value.trim():lab+' '+c.value.trim())});
   const four=b.querySelector('.four');if(four&&UP(four,b)){const v=[...four.querySelectorAll('input')];if(v.some(i=>i.value))said.push('Margins '+v.map(i=>i.value||i.placeholder||'–').join('/'))}
   const own=PG&&PGW!=='page'&&b.querySelector('.pgs')&&g.id==='g-more'?(PGW==='pdf'?'Page and type: this PDF only':'Page and type: Word only'):'';if(own)said.unshift(own);
