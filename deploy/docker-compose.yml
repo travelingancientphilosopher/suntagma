@@ -1,0 +1,44 @@
+# Suntagma on a server, behind Caddy (automatic HTTPS from Let's Encrypt).
+#   cp .env.example .env    # then fill in the domain and the first account
+#   docker compose up -d --build
+# If the droplet already runs nginx or another web server on ports 80/443, start only the app
+# (docker compose up -d --build app) and point that server at 127.0.0.1:8765 (see nginx-site.conf).
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        WITH_LIBREOFFICE: ${WITH_LIBREOFFICE:-0}
+    image: suntagma:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      VE_HOSTS: ${VE_DOMAIN:-localhost}
+      VE_TRUST_PROXY: "1"
+    volumes:
+      - data:/data
+    ports:
+      - "127.0.0.1:8765:8765"     # this machine only: for nginx, or an SSH tunnel while testing
+    mem_limit: 1500m
+    cpus: 1.0
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      VE_DOMAIN: ${VE_DOMAIN:?set VE_DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  data:          # projects (Git checkouts), accounts, Git credentials, the app's settings
+  caddy_data:    # HTTPS certificates
+  caddy_config:

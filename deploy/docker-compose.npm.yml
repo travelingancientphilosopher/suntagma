@@ -1,0 +1,34 @@
+# For a droplet whose ports 80/443 already belong to Nginx Proxy Manager (or another proxy in Docker):
+# only the app, joined to the proxy's Docker network, so the proxy reaches it as  suntagma:8765.
+#   PROXY_NETWORK=services_default docker compose -f docker-compose.npm.yml up -d --build
+# Then in Nginx Proxy Manager: a Proxy Host for your subdomain -> http, suntagma, 8765, with an SSL certificate
+# (see README.md, "Behind Nginx Proxy Manager").
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        WITH_LIBREOFFICE: ${WITH_LIBREOFFICE:-0}
+    image: suntagma:latest
+    container_name: suntagma
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      VE_HOSTS: ${VE_DOMAIN:?set VE_DOMAIN in .env}
+      VE_TRUST_PROXY: "1"
+    volumes:
+      - data:/data
+    mem_limit: 900m
+    cpus: 1.0
+    networks:
+      proxy:
+        aliases: [volume-editor]      # the old name, for a Proxy Host set up before the app was renamed
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:?set PROXY_NETWORK to the proxy's Docker network}
+
+volumes:
+  data:

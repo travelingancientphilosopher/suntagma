@@ -1,0 +1,124 @@
+# Builds the desktop app for Windows and Linux on GitHub's machines (a Mac cannot build them).
+#
+# Run it from the Actions tab ("Desktop builds" > Run workflow), or push a tag v<version> to also attach the files to a
+# GitHub release. Each build carries its own Python (with the packages of packaging/requirements.txt), pandoc and GNU
+# make, like the Mac app. Not signed: Windows SmartScreen asks once ("More info" > "Run anyway").
+#
+# What comes out (Actions run page > Artifacts):
+#   windows-x64   Suntagma_<version>_x64-setup.exe   (installs for the current user, no administrator needed)
+#   linux-x64     Suntagma_<version>_amd64.deb and Suntagma_<version>_amd64.AppImage
+name: Desktop builds
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write   # only used to attach files to a release when a tag is pushed
+
+defaults:
+  run:
+    shell: bash     # Git's bash on Windows, so one script serves both
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows-x64
+          # the oldest supported Ubuntu, so the build runs on as many Linux systems as possible (glibc)
+          - os: ubuntu-22.04
+            name: linux-x64
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Linux libraries for the window (WebKitGTK)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libxdo-dev libssl-dev build-essential file
+
+      - name: GNU make for Windows
+        if: runner.os == 'Windows'
+        run: |
+          choco install make -y --no-progress
+          # the real make.exe, not Chocolatey's shim (which only works where Chocolatey is installed)
+          MAKE_EXE="$(find /c/ProgramData/chocolatey/lib/make -name make.exe -type f | head -1)"
+          test -n "$MAKE_EXE"
+          echo "MAKE_EXE=$MAKE_EXE" >> "$GITHUB_ENV"
+
+      - name: GNU make for Linux
+        if: runner.os == 'Linux'
+        run: echo "MAKE_EXE=$(command -v make)" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+
+      - name: Python and pandoc for the app
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python packaging/fetch_runtime.py --make "$MAKE_EXE"
+
+      - name: The bundled Python starts the app's code
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then PY=desktop/runtime/python/python.exe; else PY=desktop/runtime/python/bin/python3; fi
+          "$PY" volume.py --help > /dev/null && echo "volume.py starts"
+          desktop/runtime/bin/pandoc --version | head -1
+          desktop/runtime/bin/make --version | head -1
+
+      - name: App tests (for information; some assume a Mac)
+        continue-on-error: true
+        run: python -m unittest discover -s tests
+
+      - name: Build
+        working-directory: desktop/src-tauri
+        env:
+          NO_STRIP: "true"   # linuxdeploy's strip does not know newer library sections (the bundled Python's)
+        run: npx --yes @tauri-apps/cli@^2 build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          if-no-files-found: error
+          path: |
+            desktop/src-tauri/target/release/bundle/nsis/*.exe
+            desktop/src-tauri/target/release/bundle/deb/*.deb
+            desktop/src-tauri/target/release/bundle/appimage/*.AppImage
+
+      - name: Source of the GPL programs inside (pandoc, GNU make)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          # the exact versions the app carries, from licenses/SOURCES.txt; the GPL asks that their source goes along
+          mkdir -p gpl-sources
+          grep -oE 'https://[^ ]+\.tar\.gz' desktop/runtime/licenses/SOURCES.txt | grep -E 'jgm/pandoc|gnu/make' | while read -r u; do
+            f=$(basename "$u"); case "$u" in *jgm/pandoc*) f="pandoc-$f";; esac; f="${{ matrix.name }}-$f"
+            [ -f "gpl-sources/$f" ] || curl -sSfL "$u" -o "gpl-sources/$f"
+          done
+          cp desktop/runtime/licenses/SOURCES.txt "gpl-sources/${{ matrix.name }}-SOURCES.txt"
+          ls -l gpl-sources
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            gpl-sources/*
+            desktop/src-tauri/target/release/bundle/nsis/*.exe
+            desktop/src-tauri/target/release/bundle/deb/*.deb
+            desktop/src-tauri/target/release/bundle/appimage/*.AppImage

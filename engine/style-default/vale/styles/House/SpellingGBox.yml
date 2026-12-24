@@ -1,0 +1,10 @@
+extends: spelling
+message: "Unknown word '%s'"
+level: warning
+# Oxford spelling (lang: en-GB-oxendict): British vocabulary and spellings
+# (encyclopaedia, colour) but -ize rather than -ise.  The stock en_GB
+# dictionary only knows -ise, so -iz- forms are let through here by a filter.
+dictionaries:
+  - en_GB
+filters:
+  - '(?i)^[a-z]+iz(?:e|es|ed|ing|ation|ations|er|ers)$'

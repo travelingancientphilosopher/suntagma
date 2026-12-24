@@ -1,0 +1,37 @@
+# pandoc defaults file for chapter -> docx builds.
+# Used for both the internal (comments visible) and author-facing (only
+# to-author comments visible) builds -- the Makefile sets commentmode via
+# -M on top of this file, which pandoc merges in.
+reference-doc: style/reference.docx
+csl: style/harvard-cite-them-right.csl
+number-sections: true
+filters:
+  - style/filters/criticmarkup.lua   # CriticMarkup suggestions: Word tracked changes; elsewhere the text as it was (must stay first)
+  - style/filters/chapter-header.lua
+  - style/filters/centered.lua
+  - style/filters/comments.lua
+  - style/filters/review-comments.lua
+  - style/filters/blockquote-indent.lua
+  - style/filters/fnref.lua
+  - style/filters/pageref.lua   # page references: []{#pg-key} anchors, [x](#pg-key) / [x](#pgs-key) refs
+  - style/filters/typedbib.lua
+  - style/filters/first-paragraph.lua
+  - style/filters/keywordbib.lua   # = citeproc + primary/secondary split (see file header)
+  - style/filters/contents.lua   # ::: {#contents}: a table of contents made from the headings (after keywordbib)
+  - style/filters/footnote-citation-brackets.lua
+  - style/filters/script-switch.lua   # Greek, Arabic, Hebrew, Syriac words get their language (Word spell-checks them apart)
+# citeproc is listed explicitly above (not set as citeproc: true) so it
+# runs at that specific point in the filter chain, BEFORE
+# footnote-citation-brackets.lua -- that filter strips the parens
+# citeproc's Harvard CSL adds around a footnote citation, and needs
+# citeproc to have already rendered the citation text to have anything
+# to strip. citeproc: true would instead run it after every listed
+# filter, which is too late for this to work.
+# commentmode is set per-target by the Makefile via -M, not here: pandoc
+# merges a defaults-file metadata value with a command-line -M value into
+# a MetaList instead of letting -M override it, which silently breaks
+# the comments.lua filter's string comparison. Leaving it unset here and
+# always passing -M commentmode=... keeps it a single scalar value.
+from: markdown+smart+footnotes+fenced_divs+bracketed_spans+mark
+to: docx
+standalone: true

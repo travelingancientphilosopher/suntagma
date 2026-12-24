@@ -1,0 +1,6 @@
+# Copy to local.mk (git-ignored; one per machine) and edit.
+# Anything here is a default for `make`; a value on the command line wins.
+
+# Your master Zotero/BibLaTeX export, used by `make link-citations` and
+# `make bibliography` so you don't have to type MASTERBIB=... every time.
+MASTERBIB = /Users/you/path/to/master.bib

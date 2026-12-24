@@ -1,0 +1,7 @@
+# Python packages inside the self-contained app. The app's own code needs only the standard library; these are for the
+# volume's scripts (scripts/ in the volume repository), PDF import, and the app's own window.
+pyyaml>=6
+lxml>=5
+bibtexparser>=2.0.0b7
+pymupdf>=1.24
+pywebview>=5

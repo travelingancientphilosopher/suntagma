@@ -1,0 +1,28 @@
+# pandoc defaults file for the tracked-changes author docx build.
+# Same as docx.yaml, plus track-changes.lua to turn the .tracked-ins /
+# .tracked-del markup that scripts/export/build_tracked_md.py produces into
+# real Word tracked changes. Always built from the derived file in
+# build/_tracked/, never from chapters/<id>.md directly -- see
+# `make chapter-docx-tracked` in the Makefile.
+reference-doc: style/reference.docx
+csl: style/harvard-cite-them-right.csl
+number-sections: true
+filters:
+  - style/filters/criticmarkup.lua   # CriticMarkup suggestions: Word tracked changes; elsewhere the text as it was (must stay first)
+  - style/filters/chapter-header.lua
+  - style/filters/centered.lua
+  - style/filters/comments.lua
+  - style/filters/track-changes.lua
+  - style/filters/typedbib.lua
+  - style/filters/fnref.lua
+  - style/filters/pageref.lua   # page references: []{#pg-key} anchors, [x](#pg-key) / [x](#pgs-key) refs
+  - style/filters/keywordbib.lua   # = citeproc + primary/secondary split (see file header)
+  - style/filters/contents.lua   # ::: {#contents}: a table of contents made from the headings (after keywordbib)
+  - style/filters/footnote-citation-brackets.lua
+  - style/filters/script-switch.lua   # Greek, Arabic, Hebrew, Syriac words get their language (Word spell-checks them apart)
+# citeproc listed explicitly (not citeproc: true) so it runs here, before
+# footnote-citation-brackets.lua strips the parens off rendered footnote
+# citations -- see the long comment in docx.yaml for why.
+from: markdown+smart+footnotes+fenced_divs+bracketed_spans+mark
+to: docx
+standalone: true

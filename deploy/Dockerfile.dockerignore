@@ -1,0 +1,12 @@
+# Docker reads this for deploy/Dockerfile (BuildKit: <Dockerfile>.dockerignore), so the top folder needs no .dockerignore
+.git
+**/__pycache__
+**/*.pyc
+build
+dist
+desktop
+deploy/.env
+deploy/data
+*.app
+*.dmg
+.defaults

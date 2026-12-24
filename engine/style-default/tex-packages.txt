@@ -1,0 +1,88 @@
+# TeX Live packages the PDF build needs (XeLaTeX), one per line.
+# Used by the packaged app and the server image to set up a small TeX install (TinyTeX):
+#     tlmgr install $(grep -v '^#' style/tex-packages.txt)
+# Derived from the files a real build of chapter 10 loaded (XeLaTeX, TeX Live 2023), plus the
+# packages pandoc's template loads for features that chapter doesn't use (code blocks, strikeout...).
+# The LuaTeX-only packages (lua-ul, luacolor, selnolig) are not needed: the build uses XeLaTeX.
+#
+# --- core / engine
+xetex
+xetexconfig
+amsmath
+amsfonts
+lm
+lm-math
+unicode-math
+fontspec
+iftex
+l3kernel
+l3backend
+l3packages
+tools
+graphics
+graphics-cfg
+graphics-def
+xkeyval
+etoolbox
+# --- page, notes, headings, tables
+geometry
+setspace
+fancyhdr
+titlesec
+footmisc
+footnotehyper
+needspace
+booktabs
+xcolor
+csquotes
+microtype
+xurl
+url
+upquote
+soul
+ulem
+fancyvrb
+framed
+parskip
+# --- links and bookmarks (hyperref and what it loads)
+hyperref
+bookmark
+hycolor
+atbegshi
+atveryend
+auxhook
+bigintcalc
+bitset
+etexcmds
+gettitlestring
+infwarerr
+intcalc
+kvdefinekeys
+kvoptions
+kvsetkeys
+ltxcmds
+pdfescape
+pdftexcmds
+refcount
+rerunfilecheck
+stringenc
+uniquecounter
+zref
+letltxmacro
+# --- languages (Greek, Arabic, Hebrew, Syriac)
+polyglossia
+bidi
+hyphen-english
+hyphen-greek
+hyphen-ancientgreek
+# --- body font (also needs the fonts in style/fonts/, see below)
+libertinus-fonts
+# --- facing translations (engine/scripts/facing): line numbers, notes by line, indexes; latexmk runs the build
+reledmac
+bigfoot
+imakeidx
+makeindex
+xargs
+xstring
+ragged2e
+latexmk

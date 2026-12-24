@@ -1,0 +1,5 @@
+extends: spelling
+message: "Unknown word '%s'"
+level: warning
+dictionaries:
+  - en_US

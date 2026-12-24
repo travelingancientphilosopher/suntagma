@@ -1,0 +1,15 @@
+# HTTPS in front of the app. Caddy gets and renews the certificate by itself once VE_DOMAIN points at the droplet.
+{$VE_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 310MB
+	}
+	reverse_proxy app:8765
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy same-origin
+		-Server
+	}
+}

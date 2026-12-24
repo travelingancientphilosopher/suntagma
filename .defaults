@@ -1,0 +1,9 @@
+# .defaults --- what `volume init` and the app's first-run page offer as their answers.
+# Ship this file with the app (next to volume.py) or at the top of the repository; the first one found is used.
+# Nothing secret belongs here (no passwords or tokens). Lines: key = value. Delete a line to be asked instead.
+# Take the # off a line and fill it in to offer that answer, for example to everyone working on one shared volume:
+
+# repo_url = https://github.com/your-name/your-volume.git
+# branch   = main
+# name     = your-volume
+# folder   = ~/Documents/Volumes/your-volume

@@ -1,0 +1,123 @@
+// The house style as a Typst page: the quick PDF engine (Typst), used unless the project picks LaTeX or a LaTeX look.
+// A pandoc template: the dollar-sign names are pandoc variables, set by scripts/export/page_setup.py from project.yaml `page:`.
+// Kept close to style/preamble.tex: a serif text face, justified lines, first lines indented except after a heading,
+// smaller footnotes, numbered headings when the project numbers them, the references with a hanging indent.
+
+// How far apart the lines are. Every line of text counts as 1em high (the edges set below), so the distance from one
+// line to the next is the type size + the leading, whatever the font. $leading$ is the text's own (page_setup.py works it
+// out as the LaTeX build does); `single` is for what stays single-spaced whatever the text has: the title block, the
+// abstract and keywords, quotations, footnotes, tables, the references.
+#let lead = $if(leading)$$leading$$else$0.32em$endif$
+#let single = 0.22em
+
+#let horizontalrule = block(width: 100%, above: 1.4em, below: 1.4em, align(center, line(length: 50%, stroke: 0.5pt)))
+#let divider() = horizontalrule   // pandoc 3.15 and later write #divider() for a rule, older ones #horizontalrule
+#let blockquote(body) = block(inset: (left: 1cm, right: 0.85cm), above: 6pt + lead, below: 6pt + lead, {
+  set par(leading: single, spacing: 6pt + single, first-line-indent: 0pt, justify: false)
+  text(size: 0.92em, body)
+})
+#let endnote(num, contents) = stack(dir: ltr, spacing: 3pt, super[#num], contents)
+#show terms: it => it.children.map(c => [#strong[#c.term] #block(inset: (left: 1.5em, top: -0.4em))[#c.description]]).join()
+#set table(inset: (x: 6pt, y: 3pt), stroke: none)
+#show table: set par(leading: single, spacing: single, first-line-indent: 0pt, justify: false)
+#show table: set text(size: 0.92em)
+#show figure.where(kind: table): set figure.caption(position: top)
+
+// the chapter's title block and the parts the filters mark (style/filters/typst-house.lua). The sizes and the space
+// above and below are those of style/preamble.tex and chapter-header.lua, so both PDFs open alike.
+// between the opening and the text: Typst drops a paragraph's own distance after a v(), so it is put back here
+#let ve-text() = block(height: 0pt, above: 0pt, below: lead)
+#let opening(above, size, pitch, after: 0pt, ..look, body) = {   // one centered line (or more), pitch = line to line
+  block(width: 100%, above: above + pitch - size, below: 0pt, align(center, {
+    set par(leading: pitch - size, spacing: pitch - size, first-line-indent: 0pt, justify: false)
+    text(size: size, ..look, body)
+  }))
+  if after > 0pt { v(after) }
+}
+#let ve-style(name, body) = {
+  if name == "Abstract Title" {
+    v(14pt)
+    block(width: 100%, above: lead, below: 0pt, align(center, body))
+    v(8pt)
+  } else if name == "Abstract" {
+    block(width: 100%, inset: (left: 1.5cm, right: 1.5cm), above: single, below: 0pt, {
+      set par(leading: single, spacing: 6pt + single, first-line-indent: 0pt, justify: false)
+      text(size: 0.92em, style: "italic", body)
+    })
+    v(18pt)
+  } else if name == "Author" {
+    opening(2pt, 13pt, 15.6pt, style: "italic", body)
+  } else if name == "Affiliation Line" {                          // one of several; the last is "Affiliation"
+    opening(0pt, 13pt, 15.6pt, after: 2pt, body)
+  } else if name == "Affiliation" {
+    opening(0pt, 13pt, 15.6pt, after: 6pt, body)
+  } else if name == "Chapter Meta" {
+    opening(0pt, 11pt, 13.2pt, after: 14pt, fill: rgb("#404040"), body)
+  } else if name == "Centered" {
+    align(center, body)
+  } else if name == "Bibliography" {
+    set par(leading: single, spacing: 4pt + single, first-line-indent: 0pt, hanging-indent: 0.63cm)
+    body
+  } else if name == "Provisional" {
+    set par(leading: single, spacing: single)
+    block(fill: rgb("#FFF6DB"), inset: 8pt, radius: 3pt, width: 100%, above: 24pt, below: 12pt + lead, text(size: 0.9em, body))
+  } else if name == "Acknowledgments" {
+    set par(leading: single, spacing: single)
+    block(above: 1.2em, text(size: 0.92em, body))
+  } else { body }
+}
+
+#set document(title: [$if(title)$$title$$endif$])
+#set page(
+  $if(pagewidth)$width: $pagewidth$, height: $pageheight$$else$paper: "$if(papersize)$$papersize$$else$a4$endif$"$endif$,
+  margin: $if(margin)$$margin$$else$(x: 3.5cm, y: 2.7cm)$endif$,
+  numbering: "1",
+$if(ve-runhead)$
+  header-ascent: 23pt,                                            // LaTeX's place for it; not on the first page
+  header: context if here().page() > 1 { align($if(ve-runhead-place)$$ve-runhead-place$$else$center$endif$, text(size: 10pt)[$ve-runhead$]) },
+$endif$
+  footer: context align(center, text(size: 10pt, counter(page).display())),
+)
+#set text(
+  font: ($if(mainfont)$"$mainfont$", $endif$"Libertinus Serif", "Linux Libertine", "New Computer Modern", "Times New Roman"),
+  size: $if(fontsize)$$fontsize$$else$11pt$endif$,
+  lang: "$if(lang)$$lang$$else$en$endif$",
+  top-edge: 0.8em,
+  bottom-edge: -0.2em,
+)
+#set par(justify: true, leading: lead, spacing: lead, first-line-indent: 0.63cm)
+#show footnote.entry: set text(size: $if(footnote-size)$$footnote-size$$else$9.5pt$endif$)
+#show footnote.entry: set par(first-line-indent: 0pt, leading: 0.2em, spacing: 0.2em)
+#set footnote.entry(indent: 0pt, gap: 0.45em, clearance: 1.4em)
+#show footnote.entry: it => {                                     // the number in a small space of its own, flush left
+  let at = it.note.location()
+  link(at, box(width: 1.1em, height: 1em, baseline: 0.2em, super(numbering(it.note.numbering, ..counter(footnote).at(at)))))
+  it.note.body
+}
+#set heading(numbering: $if(section-numbering)$"$section-numbering$"$else$none$endif$)
+#show heading: it => {
+  let size = if it.level == 1 { 14pt } else if it.level == 2 { 12.5pt } else { 11.5pt }
+  block(above: 18pt + 0.2 * size, below: 6pt + lead, sticky: true, {
+    set par(leading: 0.2em, first-line-indent: 0pt, justify: false)
+    set text(size: size, weight: if it.level < 3 { "bold" } else { "regular" }, style: if it.level > 1 { "italic" } else { "normal" })
+    if it.numbering != none { counter(heading).display(it.numbering); h(0.6em) }
+    it.body
+  })
+}
+#show quote.where(block: true): it => blockquote(it.body)
+
+$if(title)$
+#v(1.2em)
+#opening(0pt, 18pt, 22pt, weight: "bold")[$title$]
+$if(subtitle)$
+#opening(2pt, 14pt, 17pt, style: "italic")[$subtitle$]
+$else$
+#v(6pt)
+$endif$
+$if(author)$
+#opening(8pt, 13pt, 15.6pt, style: "italic")[$for(author)$$author$$sep$, $endfor$]
+$endif$
+#v(2pt)
+$endif$
+
+$body$

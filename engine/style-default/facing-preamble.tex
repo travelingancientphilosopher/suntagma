@@ -1,0 +1,68 @@
+% facing-preamble.tex --- the PDF layout of a facing translation (scripts/facing/facing_pdf.py reads it).
+% The original goes on the left page, the translation on the right, kept in step paragraph by paragraph by
+% reledmac and reledpar. Change the fonts, page size and margins here; the Layout page in the app changes the
+% choices in project.yaml (facing-pages, facing-linenumbers, facing-ids).
+\documentclass[11pt,twoside,openright]{book}
+\usepackage[paperwidth=156mm,paperheight=234mm,inner=20mm,outer=24mm,top=22mm,bottom=26mm]{geometry}
+\usepackage{fontspec}
+% the first of these fonts that is installed (each has polytonic Greek)
+\IfFontExistsTF{Brill}{\setmainfont{Brill}}{%
+  \IfFontExistsTF{EB Garamond}{\setmainfont{EB Garamond}}{%
+    \IfFontExistsTF{GFS Didot}{\setmainfont{GFS Didot}}{%
+      \IfFontExistsTF{FreeSerif}{\setmainfont{FreeSerif}}{}}}}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\usepackage{imakeidx}                     % (must come before reledmac)
+\makeindex[name=loc,title=Index locorum,columns=2,intoc]
+\usepackage[series={A,B},noeledsec,noend]{reledmac}
+\usepackage{reledpar}
+\Xarrangement[A]{paragraph}              % A: the apparatus, keyed by line and lemma, entries run on in one paragraph
+\Xnonumber[B]\Xnolemmaseparator[B]     % B: notes on either side (translation notes), numbered, at the foot of their page
+\Xarrangement[B]{normal}
+\Xnotenumfont{\normalfont\footnotesize}
+\Xlemmafont{\footnotesize}
+\Xnotefontsize{\footnotesize}
+\linenummargin{inner}                    % line numbers in the inner margin, paragraph numbers in the outer
+\setRlineflag{}
+% which pages show line numbers (facing-linenumbers in project.yaml): \facingnumbers{left on?}{right on?}, global,
+% since reledpar sets the pages after both sides are read
+\makeatletter
+\let\facing@numL\ledlinenum \let\facing@numR\l@dlinenumR
+\newcommand{\facingnumbers}[2]{%
+  \ifnum#1=1 \global\let\ledlinenum\facing@numL\else\gdef\ledlinenum{}\fi
+  \ifnum#2=1 \global\let\l@dlinenumR\facing@numR\else\gdef\l@dlinenumR{}\fi}
+\makeatother
+% a numbered note (series B): the mark in the text, the same number before the note
+\newcommand{\facingnote}[2]{\textsuperscript{#1}\edtext{}{\Bfootnote{\textsuperscript{#1}\,#2}}}
+\usepackage[hidelinks]{hyperref}
+% a link from the commentary to a paragraph: the number, then page.line in the text
+\newcommand{\facingref}[3]{#2~(\xpageref{fp:#1}.\xlineref{fp:#1})\index[loc]{#3@#1}}
+% a lemma heading in the commentary
+\newcommand{\facinglemma}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+% paragraph numbers beside the text
+\newcommand{\facingidleft}[1]{\ledleftnote{\footnotesize #1}}
+\newcommand{\facingidright}[1]{\ledrightnote{\footnotesize #1}}
+\newcommand{\facingidinline}[1]{\textbf{#1}\enspace}
+\setlength{\parindent}{1.2em}
+% pandoc's lists and bibliography (as in pandoc's own LaTeX template)
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{\begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+\let\@cite@ofmt\@firstofone
+\def\@biblabel#1{}
+\def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2]
+ {\begin{list}{}{\setlength{\itemindent}{0pt}\setlength{\leftmargin}{0pt}\setlength{\parsep}{0pt}%
+  \ifodd #1\setlength{\leftmargin}{\cslhangindent}\setlength{\itemindent}{-1\cslhangindent}\fi
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}

@@ -1,0 +1,253 @@
+% XeLaTeX preamble for reviewer PDFs.
+% Handles polytonic Greek, Latin, and (best-effort) Arabic/Syriac/Hebrew
+% via polyglossia + fontspec. Swap fonts for whatever the volume's CUP
+% template specifies once you have it -- these are widely-available
+% defaults chosen for broad script coverage, not a house font.
+%
+% Package order matters a lot here. bidi.sty (pulled in by polyglossia
+% the moment an RTL language like Arabic or Hebrew is declared) insists
+% on being one of the LAST packages loaded, after hyperref, geometry,
+% and basically everything else -- so polyglossia goes at the very end
+% of this file, not first. See the bidi package documentation if this
+% ever needs revisiting after adding another package here.
+\usepackage[hidelinks]{hyperref}
+\usepackage[top=2.7cm,bottom=2.7cm,left=3.5cm,right=3.5cm]{geometry}   % ~14cm line: about 75-80 characters of 11pt Libertinus
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{ragged2e}
+
+% ---- Look of the Word export (style/reference.docx), mirrored -------------------
+% Body: 1.5 line spacing as Word counts it (about 20.7pt on 12pt text, hence
+% 1.43 x Latin Modern's 14.5pt), 0.63cm first-line indent, no space between
+% paragraphs; the PDF is justified (see below), unlike the Word export, which is left-aligned.
+\usepackage{setspace}
+\setstretch{1.07}      % 11pt text on a ~14.5pt baseline
+\setlength{\parindent}{0.63cm}
+\setlength{\parskip}{0pt}
+% Review PDF: justified, with the line breaking kept "pretty" (TeX already breaks whole paragraphs at once, so no
+% lines are decided greedily): light hyphenation as a last resort, a second pass allowed to hyphenate, and
+% stretch in reserve so no line is forced loose or overfull. To go back to ragged-right, put \raggedright and
+% \hyphenpenalty=10000 \exhyphenpenalty=10000 back here.
+\AtBeginDocument{\justifying\setlength{\parindent}{0.63cm}\pretolerance=-1 \tolerance=1200 \hyphenpenalty=250 \exhyphenpenalty=250 \doublehyphendemerits=10000 \finalhyphendemerits=10000 \emergencystretch=3em}
+
+\usepackage{csquotes}
+
+% Footnotes: 10pt on a single 12pt baseline (like Word's "Footnote Text"), no indent, and
+% clear air between the body text and the footnote block (a short rule, ~1cm above it).
+\usepackage[flushmargin]{footmisc}
+\footnotelayout{\def\baselinestretch{1}\fontsize{9.5}{11.5}\selectfont}
+% Some footnotes came out at the body's 1.5 spacing (setspace re-applies it when the footnote size is
+% selected), so \footnotesize itself is made to give 10pt on a fixed 12pt baseline.
+\makeatletter
+\AtBeginDocument{\renewcommand\footnotesize{\@setfontsize\footnotesize{9.5}{11.5}\def\baselinestretch{1}\selectfont}}
+\makeatother
+% the note number gets a fixed 1.1em box, so the text no longer touches it
+\makeatletter\AtBeginDocument{\renewcommand\@makefntext[1]{\noindent\hbox to 1.1em{\@makefnmark\hfil}#1}}\makeatother
+\setlength{\skip\footins}{22pt plus 6pt minus 4pt}
+\setlength{\footnotesep}{11pt}
+\makeatletter
+\renewcommand\footnoterule{\kern-3pt\hrule\@width 0.3\columnwidth\@height 0.4pt\kern 4pt}
+\makeatother
+
+% Page number: 10pt, centered in the footer.
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\chaprunhead}{}   % "Hale: Philosophical Strangers", set per chapter (chapter-header.lua / assemble_volume.py)
+\fancyhead[C]{\fontsize{10}{12}\selectfont\chaprunhead}
+\fancyfoot[C]{\fontsize{10}{12}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\fontsize{10}{12}\selectfont\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% Headings: bold sans-serif (Word uses Calibri), 16 / 14 / 12pt, 18pt above and 6pt below,
+% numbered "1  Introduction".
+\usepackage{titlesec}
+\titleformat{\section}{\def\baselinestretch{1}\sffamily\bfseries\fontsize{14}{17}\selectfont\raggedright}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\def\baselinestretch{1}\sffamily\bfseries\itshape\fontsize{12.5}{15}\selectfont\raggedright}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\def\baselinestretch{1}\sffamily\itshape\fontsize{11.5}{14}\selectfont\raggedright}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{6pt}
+\titlespacing*{\subsection}{0pt}{18pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{18pt}{6pt}
+\setcounter{secnumdepth}{3}
+
+% Title block (set by chapter-header.lua): bold sans title 18pt, bold sans subtitle 13pt, italic authors 13pt,
+% all centered and single-spaced, close to the top of the page like the Word export.
+\newenvironment{titleblock}{\par\begingroup\centering\def\baselinestretch{1}\parindent=0pt\vspace*{-6pt}}{\par\endgroup\vspace{2pt}}
+
+% Lines under the title block (affiliation, correspondence, "Chapter N . Part"): see chapter-header.lua.
+\newenvironment{affilline}{\begingroup\centering\def\baselinestretch{1}\parindent=0pt\fontsize{13}{15.6}\selectfont}{\par\endgroup\vspace{6pt}}
+\newenvironment{affillinemid}{\begingroup\centering\def\baselinestretch{1}\parindent=0pt\fontsize{13}{15.6}\selectfont}{\par\endgroup\vspace{2pt}}
+\newenvironment{chaptermeta}{\begingroup\centering\def\baselinestretch{1}\parindent=0pt\fontsize{11}{13.2}\selectfont\color[HTML]{404040}}{\par\endgroup\vspace{14pt}}
+% Abstract: label "Abstract:" centered with 1.5-line spacing to the text; text 11pt italic, justified,
+% single-spaced, 1.5cm in from both sides.
+\newenvironment{abstractlabel}{\par\vspace{14pt}\begingroup\centering\def\baselinestretch{1}\parindent=0pt}{\par\endgroup\vspace{8pt}}
+\newenvironment{abstractbox}{\par\begingroup\leftskip=1.5cm\rightskip=1.5cm plus 1fil\parindent=0pt\itshape\def\baselinestretch{1}\small}{\par\endgroup\vspace{18pt}}
+\newenvironment{provisionalbox}{\par\vspace{24pt}\begingroup\parindent=0pt\centering\itshape\def\baselinestretch{1}\footnotesize}{\par\endgroup\vspace{12pt}}
+
+% A centered paragraph (the Centered style): 6pt above and below.
+\newenvironment{centeredpar}{\par\vspace{6pt}\begingroup\centering\parindent=0pt}{\par\endgroup\vspace{6pt}}
+
+% Block quotations: 11pt, single-spaced, 1cm in from the left, 6pt above and below.
+\renewenvironment{quote}{\list{}{\leftmargin=1cm\rightmargin=0.85cm\topsep=6pt\parsep=6pt\itemsep=0pt}\item\relax\small\singlespacing\raggedright}{\endlist}
+
+% Reference lists (generated by citeproc, or typed: see typedbib.lua): single-spaced, hanging
+% indent 0.63cm, 4pt between entries -- like the "Bibliography" style of the Word export.
+\AtBeginDocument{%
+  \ifdefined\CSLReferences
+    \let\oldCSLReferences\CSLReferences
+    \let\endoldCSLReferences\endCSLReferences
+    \renewenvironment{CSLReferences}[2]{%
+      \begingroup\singlespacing\setlength{\cslhangindent}{0.63cm}%
+      \oldCSLReferences{1}{0}\setlength{\itemsep}{0pt}\setlength{\parskip}{4pt}\vspace{-14pt}}%   % -14pt: the list starts right under its heading ("Primary Sources")
+     {\endoldCSLReferences\endgroup}%
+  \fi}
+
+% Volume builds restart the footnote numbers in every chapter (assemble_volume.py puts \resetfn before each one);
+% hyperref needs the anchors to stay unique.
+\newcounter{chapfn}
+\newcommand{\resetfn}{\stepcounter{chapfn}\setcounter{footnote}{0}}
+\renewcommand{\theHfootnote}{\thechapfn.\arabic{footnote}}
+
+% The acknowledgments: an UNNUMBERED footnote marked "*" (the title carries a matching \textsuperscript{*}), as in the
+% Word export. The numbered footnotes are left as they were (counter saved and put back).
+\makeatletter
+\newcommand{\ackfootnote}[1]{\begingroup
+  \edef\ack@n{\the\value{footnote}}%
+  \setcounter{footnote}{0}%
+  \renewcommand{\thefootnote}{*}\renewcommand{\theHfootnote}{ack\thechapfn}%
+  \footnotetext{#1}%
+  \setcounter{footnote}{\ack@n}%
+\endgroup}
+\makeatother
+
+\newenvironment{typedbib}{\begingroup\singlespacing\setlength{\leftskip}{0.63cm}\setlength{\parindent}{-0.63cm}\setlength{\parskip}{4pt}\vspace{-14pt}}{\par\endgroup}
+
+% Tables: 11pt, single-spaced, with a little air between rows.
+\AtBeginEnvironment{longtable}{\small\singlespacing\renewcommand{\arraystretch}{1.25}}
+
+% Contents page of the volume PDF (assemble_volume.py --contents). Per chapter: tocshort (number, SHORT title, dot
+% leader, page) and tocformal (formal title, then the authors in italics); tocshortu/tocformalu are the same without
+% number and indent (introduction, bibliography); tocpart is a part heading. Page = \pageref of the label that
+% head_latex puts on each chapter's first page.
+% NB: the begin-code of these environments must not start a paragraph (no \leavevmode / \noindent there): pandoc puts
+% a blank line after every \begin{...}, and that would typeset an empty line before each entry.
+\newcommand{\tocnum}[1]{\hskip-\leftskip\hbox to \leftskip{#1\hfil}}
+% A named destination at the top of a chapter's first page (head_latex sets it beside the label): the Contents' titles and page
+% numbers link to it (\label's own anchor is the previous section's, which is the wrong page).
+\makeatletter\newcommand{\chapanchor}[1]{\Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}}\makeatother
+\newcommand{\tocpage}[1]{\nobreak\leaders\hbox{\ .}\hfill\nobreak\hbox to 2em{\hfil\normalfont\normalcolor\hyperlink{tgt:#1}{\pageref*{#1}}}}
+\newcommand{\toctbc}{\nobreak\leaders\hbox{\ .}\hfill\nobreak\hbox to 2em{\hfil\normalfont\normalcolor\small TBC}}
+\IfFileExists{needspace.sty}{\usepackage{needspace}}{\newcommand{\needspace}[1]{}}
+\newenvironment{tocshort}{\par\needspace{3\baselineskip}\vspace{6pt}\begingroup\raggedright\def\baselinestretch{1}\sffamily\bfseries\fontsize{12}{14.5}\selectfont
+  \leftskip=29pt\rightskip=2.55em plus 1fil\parfillskip=-2.55em\parindent=0pt\interlinepenalty=10000\relax}{\par\endgroup\nopagebreak}
+\newenvironment{tocshortu}{\par\needspace{2\baselineskip}\vspace{8pt}\begingroup\raggedright\def\baselinestretch{1}\sffamily\bfseries\fontsize{12}{14.5}\selectfont
+  \leftskip=0pt\rightskip=2.55em plus 1fil\parfillskip=-2.55em\parindent=0pt\interlinepenalty=10000\relax}{\par\endgroup\nopagebreak}
+\newenvironment{tocformal}{\begingroup\raggedright\def\baselinestretch{1}\fontsize{10}{12.5}\selectfont
+  \leftskip=29pt\rightskip=2.55em plus 1fil\parindent=0pt\parskip=0pt\relax}{\par\endgroup}
+\newenvironment{tocformalu}{\begingroup\raggedright\def\baselinestretch{1}\fontsize{10}{12.5}\selectfont
+  \leftskip=0pt\rightskip=2.55em plus 1fil\parindent=0pt\parskip=0pt\relax}{\par\endgroup}
+\newenvironment{tocpart}{\par\needspace{5\baselineskip}\vspace{12pt}\begingroup\raggedright\def\baselinestretch{1}\sffamily\bfseries\fontsize{10}{12}\selectfont
+  \addfontfeatures{LetterSpace=3}\parindent=0pt\leftskip=0pt\rightskip=0pt plus 1fil\relax}{\par\endgroup\nopagebreak\vspace{2pt}}
+
+% Volume PDFs: the sections of every chapter are numbered 1, 2, 3 ... again from 1 (subsections 2.1, ...), as the authors
+% refer to them ("see section 2"); the chapter's own number is in its heading. assemble_volume.py --restart-sections
+% switches this on (\volumenumbering) and head_latex resets the counter at each chapter. The hyperref anchors need to
+% stay unique across chapters.
+\newcounter{chapsec}
+% Bookmarks (PDF outline) of the volume: Contents, Introduction, Part pages, Afterword, Bibliography at level 1, the chapters
+% of a part at level 2 and their sections at 3 (and 4). The chapter / part / front-matter headings are unnumbered \section*s,
+% for which pandoc's \addcontentsline makes a bookmark that points at the PREVIOUS anchor (the wrong page), so
+% \volumenumbering drops those and assemble_volume.py writes its own \pdfbookmark for each of them (head_latex). \bmchapter /
+% \bmmatter set the level of the numbered sections that follow (a chapter's, or the introduction's / afterword's).
+\makeatletter
+\newcommand{\bmmatter}{\def\toclevel@subsection{2}\def\toclevel@subsubsection{3}}
+\newcommand{\bmchapter}{\def\toclevel@subsection{3}\def\toclevel@subsubsection{4}}
+\makeatother
+\setcounter{tocdepth}{4}
+\hypersetup{bookmarksdepth=4}
+\newcommand{\volumenumbering}{%
+  \def\thesubsection{\arabic{subsection}}%
+  \def\theHsubsection{\thechapsec.\arabic{subsection}}%
+  \def\theHsubsubsection{\thechapsec.\arabic{subsection}.\arabic{subsubsection}}%
+  \let\voladdcontentsline\addcontentsline
+  \renewcommand{\addcontentsline}[3]{\def\voltmp{##2}\def\volsec{section}\ifx\voltmp\volsec\else\voladdcontentsline{##1}{##2}{##3}\fi}}
+
+% A part's own page ("Part II" and its title), no running head or page number.
+\newcommand{\partpage}[2]{\clearpage\thispagestyle{empty}\null\vspace{0.27\textheight}%
+  {\centering\parindent=0pt\def\baselinestretch{1}%
+   {\sffamily\fontsize{11}{14}\selectfont\addfontfeatures{LetterSpace=8}\MakeUppercase{#1}\par}\vspace{16pt}%
+   {\sffamily\bfseries\fontsize{24}{30}\selectfont #2\par}\par}%
+  \clearpage}
+
+% "Chapter 8:" above a chapter's title.
+\newcommand{\chapterlabel}[1]{\par\noindent{\raggedright\sffamily\fontsize{11}{14}\selectfont\addfontfeatures{LetterSpace=3}#1\par}\nopagebreak\vspace{-3.2ex}}
+
+% Authors under a chapter's title: each name, its affiliation under it, all indented like a paragraph.
+\newenvironment{chapterbyline}{\begingroup\raggedright\parindent=0pt\relax\parskip=12pt\relax}{\par\endgroup}
+
+% The volume's subtitle (yaml `subtitle:`), under its title: like the title, a size smaller, italic. Defined here, before the
+% pandoc template's own \subtitle (a \providecommand), which then stays unused.
+\makeatletter
+\newcommand{\subtitle}[1]{\apptocmd{\@title}{\par\vspace{0.45em}{\Large\itshape #1\par}}{}{}}
+\makeatother
+
+% The subtitle under a chapter's title (volume PDF): italic, a little smaller than the title.
+\newenvironment{chaptersubtitle}{\begingroup\raggedright\def\baselinestretch{1}\itshape\fontsize{12}{15}\selectfont
+  \parindent=0pt\leftskip=0pt\rightskip=0pt plus 1fil\relax}{\par\endgroup\vspace{8pt}}
+
+% Underlined text: pandoc writes it as soul's \ul{...}, which breaks on the \textgreek{...} wrappers around Greek inside it
+% ("Argument of \textgreek has an extra }"); plain \underline copes. (script-switch.lua does the same at the AST level.)
+\AtBeginDocument{\providecommand{\ul}[1]{\underline{#1}}\renewcommand{\ul}[1]{\underline{#1}}}
+
+% polyglossia/bidi LAST.
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguages{greek,arabic,hebrew,syriac}
+
+% GFS Porson is a well-regarded free polytonic-Greek text face; the Noto
+% families cover Hebrew, Arabic and Syriac. All four must be installed on
+% whatever machine runs this build (see README's "fonts" section) --
+% they are not bundled in the repo.
+% Use the preferred font when it is installed; otherwise fall back to a font
+% that ships with macOS/Windows instead of stopping the whole build. A
+% fallback may lack some glyphs (a warning is printed): install the preferred
+% fonts for a proper PDF.
+\newcommand{\safefontfamily}[4]{%
+  \IfFontExistsTF{#2}%
+    {\newfontfamily#1{#2}[Script=#3]}%
+    {\typeout{WARNING: font "#2" not installed -- falling back to "#4"}%
+     \IfFontExistsTF{#4}{\newfontfamily#1{#4}[Script=#3]}%
+       {\let#1\rmfamily}}}% neither is there: the main font, so that a text without this script still prints
+% Greek: Libertinus Serif has polytonic Greek of its own (one family for Latin and Greek); GFS Porson otherwise.
+\IfFontExistsTF{Libertinus Serif}{\def\greekpref{Libertinus Serif}}{\def\greekpref{GFS Porson}}
+\safefontfamily{\greekfont}{\greekpref}{Greek}{Times New Roman}
+\safefontfamily{\arabicfont}{Noto Naskh Arabic}{Arabic}{Geeza Pro}
+\safefontfamily{\hebrewfont}{Noto Serif Hebrew}{Hebrew}{Times New Roman}
+\safefontfamily{\syriacfont}{Noto Sans Syriac}{Syriac}{Times New Roman}
+
+% Headings and title (everything set with \sffamily): the body face itself, in bold / bold italic / italic, as in
+% a printed scholarly book -- no separate sans. Without Libertinus: Calibri/Carlito as in the Word export, otherwise
+% TeX's default sans.
+\IfFontExistsTF{Libertinus Serif}{\setsansfont{Libertinus Serif}}
+  {\IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{\IfFontExistsTF{Carlito}{\setsansfont{Carlito}}{}}}
+
+% Main text face: Libertinus Serif (free; warm book face with polytonic Greek and the transliteration letters
+% ʿ ʾ ṣ ḥ ṭ ḍ ẓ ā ī ū). First installed wins: Libertinus Serif, Gentium Book Plus, STIX Two Text, TeX Gyre Termes,
+% Times New Roman. (macOS: brew install --cask font-libertinus)
+\IfFontExistsTF{Libertinus Serif}
+  {\setmainfont{Libertinus Serif}[Ligatures=TeX]}
+  {\IfFontExistsTF{Gentium Book Plus}
+    {\setmainfont{Gentium Book Plus}[Ligatures=TeX]}
+    {\IfFontExistsTF{STIX Two Text}
+      {\setmainfont{STIX Two Text}[Ligatures=TeX]}
+      {\IfFontExistsTF{TeX Gyre Termes}
+        {\setmainfont{TeX Gyre Termes}[Ligatures=TeX]}
+        {\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}[Ligatures=TeX]}{}}}}}
+
+% Monospaced text (URLs, DOIs, code): a face that has the transliteration letters (ā ī ...), which
+% Latin Modern Typewriter lacks. First installed wins: Menlo (macOS), TeX Gyre Cursor, Courier New.
+\IfFontExistsTF{Menlo}
+  {\setmonofont{Menlo}[Scale=MatchLowercase]}
+  {\IfFontExistsTF{TeX Gyre Cursor}
+    {\setmonofont{TeX Gyre Cursor}}
+    {\IfFontExistsTF{Courier New}{\setmonofont{Courier New}}{}}}

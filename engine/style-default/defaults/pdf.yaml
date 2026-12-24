@@ -1,0 +1,38 @@
+# pandoc defaults file for chapter/volume -> reviewer PDF builds.
+# Always renders "clean" (commentmode left at clean -- see comments.lua):
+# reviewers should never see internal editorial notes.
+pdf-engine: xelatex
+csl: style/harvard-cite-them-right.csl
+filters:
+  - style/filters/criticmarkup.lua   # CriticMarkup suggestions: Word tracked changes; elsewhere the text as it was (must stay first)
+  - style/filters/chapter-header.lua
+  - style/filters/centered.lua
+  - style/filters/typedbib.lua
+  - style/filters/first-paragraph.lua
+  - style/filters/comments.lua
+  - style/filters/script-switch.lua
+  - style/filters/highlight.lua   # ==highlights== and ~~strike-outs~~ that LaTeX cannot take as they are (after script-switch)
+  - style/filters/fnref.lua
+  - style/filters/pageref.lua   # page references: []{#pg-key} anchors, [x](#pg-key) / [x](#pgs-key) refs
+  - style/filters/keywordbib.lua   # = citeproc + primary/secondary split (see file header)
+  - style/filters/contents.lua   # ::: {#contents}: a table of contents made from the headings (after keywordbib)
+  - style/filters/footnote-citation-brackets.lua
+# citeproc listed explicitly (not citeproc: true) so it runs here, before
+# footnote-citation-brackets.lua strips the parens off rendered footnote
+# citations -- see the long comment in docx.yaml for why. Pandoc's Note/
+# Cite AST is format-agnostic, so this gives the reviewer PDF the same
+# bare-footnote-citation convention as the docx builds.
+variables:
+  header-includes:
+    - \input{style/preamble.tex}
+  fontsize: 11pt
+  papersize: a4
+  indent: true
+from: markdown+smart+footnotes+fenced_divs+bracketed_spans+mark
+to: pdf
+standalone: true
+number-sections: true
+# In-text and footnote citations link to their entry in the bibliography (citeproc `link-citations`; the volume's
+# combined bibliography is at the end). Needs the entry's anchor, which citeproc sets (id "ref-<key>").
+metadata:
+  link-citations: true

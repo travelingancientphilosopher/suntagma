@@ -1,0 +1,13 @@
+extends: consistency
+message: "Inconsistent usage: '%s' (the other form also appears in this chapter)."
+level: warning
+ignorecase: false
+nonword: true
+# Each line is "form A: form B" (regular expressions).  The rule fires only
+# when BOTH forms occur in the same chapter, and flags the later one.
+# Starter set drawn from variants actually seen in the chapters -- edit freely.
+either:
+  'Neoplaton(?:ism|ist|ists|ic)': 'Neo-[Pp]laton(?:ism|ist|ists|ic)'
+  'Presocratic': 'Pre-Socratic'
+  'judgment': 'judgement'
+  'Middle Platonis(?:m|ts?)': 'Middle-Platonis(?:m|ts?)'
