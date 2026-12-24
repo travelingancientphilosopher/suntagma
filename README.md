@@ -79,7 +79,7 @@ The first start takes a little longer, because it downloads a few Python package
 
 ### On the web
 
-You need a server that runs Docker. The [setup notes](deploy/README.md) explain how to install it, and who to invite. The app has been tried in web mode, but the Docker installation has not been tested yet.
+You need a server that runs Docker. The [server guide](deploy/README.md) explains, step by step, how to install, update and back it up, and who to invite.
 
 ## Status
 

@@ -57,8 +57,8 @@ import who as WHO  # noqa: E402
 
 ITERATIONS = 240_000
 MAX_UPLOAD = 300 * 1024 * 1024
-OFF = {"/update/apply": "The web version is updated by rebuilding its Docker image on the server.",
-       "/update/check": "The web version is updated by rebuilding its Docker image on the server.",
+OFF = {"/update/apply": "The web version is updated on the server, by the person who runs it.",
+       "/update/check": "The web version is updated on the server, by the person who runs it.",
        "/setup/install": "The server image comes with its tools; nothing is installed from the page."}
 RAW = {"/import/upload", "/facing/upload", "/send/tracked", "/new/upload", "/webmode/upload", "/webmode/projects/zip"}   # a file as the body
 DOWNLOAD_INSTEAD = ("/reveal", "/send/reveal", "/layout/open")
@@ -912,7 +912,7 @@ def check() -> int:
     line(bool(shutil.which("typst")), "Typst (quick PDF builds)", ver(["typst", "--version"]))
     line(bool(shutil.which("git")), "Git", ver(["git", "--version"]))
     line(bool(shutil.which("make")), "make", ver(["make", "--version"]))
-    for mod in ("yaml", "lxml", "bibtexparser", "fitz"):
+    for mod in ("yaml", "lxml", "bibtexparser", "pymupdf"):
         try:
             __import__(mod)
             line(True, f"Python module {mod}")

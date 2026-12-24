@@ -5,6 +5,9 @@
 build
 dist
 desktop
+docs
+tests
+.github
 deploy/.env
 deploy/data
 *.app

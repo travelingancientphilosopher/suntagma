@@ -545,3 +545,11 @@ rebuilt note.
 - Pages are written for the Mac ("Show in Finder", "on this Mac"). `wording.py` `fix()` rewrites those exact phrases on every HTML page
   (server `_send`): Windows/Linux get File Explorer / "Show in folder" / "this computer"; the web version (`VE_WEB=1`, set by webmode.serve)
   gets Download, "in your copy on the server", no Mail draft (send.py). A new Mac-only phrase on screen needs a line there. Tests: `test_wording.py`.
+
+## The server image (Dec 24)
+- `.github/workflows/server-image.yml` builds `deploy/Dockerfile` for amd64 and arm64, runs `deploy/check_image.py` on it, and with a tag `v<VERSION>` publishes
+  ghcr.io/travelingancientphilosopher/suntagma. The compose files download that image; `docker-compose.build.yml` on top of one builds it instead.
+- `check_image.py` drives the real image over HTTP (accounts, invitation, paper, volume, translation, .zip, new container). When a route or form it uses changes,
+  change it there too. It also shows what is missing from the image: Debian lacks some fonts and splits TeX Live (`texlive-fonts-recommended` holds the pzdr font hyperref asks for).
+- A new program in the image goes into `deploy/write_sources.py` (unless it is a Debian or Python package) and THIRD-PARTY-NOTICES.md.
+- `packaging/requirements.txt` keeps PyMuPDF below 2: later versions bring some 250 MB of machine-learning packages.

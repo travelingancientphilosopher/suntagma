@@ -3,5 +3,6 @@
 pyyaml>=6
 lxml>=5
 bibtexparser>=2.0.0b7
-pymupdf>=1.24
+# not 2 and later: it brings about 250 MB of machine-learning packages that the app does not use
+pymupdf>=1.24,<2
 pywebview>=5

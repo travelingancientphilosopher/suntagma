@@ -1,16 +1,11 @@
-# For a droplet whose ports 80/443 already belong to Nginx Proxy Manager (or another proxy in Docker):
-# only the app, joined to the proxy's Docker network, so the proxy reaches it as  suntagma:8765.
-#   PROXY_NETWORK=services_default docker compose -f docker-compose.npm.yml up -d --build
-# Then in Nginx Proxy Manager: a Proxy Host for your subdomain -> http, suntagma, 8765, with an SSL certificate
-# (see README.md, "Behind Nginx Proxy Manager").
+# Suntagma on a server where Nginx Proxy Manager (or another proxy in Docker) already has ports 80 and 443: only the
+# app, joined to the proxy's Docker network, where the proxy reaches it as  suntagma , port 8765.
+# On the server this file is saved as docker-compose.yml. The steps are in README.md.
+name: suntagma
+
 services:
   app:
-    build:
-      context: ..
-      dockerfile: deploy/Dockerfile
-      args:
-        WITH_LIBREOFFICE: ${WITH_LIBREOFFICE:-0}
-    image: suntagma:latest
+    image: ghcr.io/travelingancientphilosopher/suntagma:${SUNTAGMA_VERSION:-latest}
     container_name: suntagma
     restart: unless-stopped
     env_file: .env
@@ -21,14 +16,15 @@ services:
       - data:/data
     mem_limit: 900m
     cpus: 1.0
-    networks:
-      proxy:
-        aliases: [volume-editor]      # the old name, for a Proxy Host set up before the app was renamed
+    networks: [proxy]
+    logging:                      # keep at most 30 MB of log
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
 
 networks:
   proxy:
     external: true
-    name: ${PROXY_NETWORK:?set PROXY_NETWORK to the proxy's Docker network}
+    name: ${PROXY_NETWORK:?set PROXY_NETWORK in .env to the proxy's Docker network}
 
 volumes:
-  data:
+  data:          # accounts, settings, Git tokens and the temporary copies of projects

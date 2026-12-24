@@ -1,0 +1,11 @@
+# Builds the image from the code in this repository instead of downloading it. In a clone of the repository, in deploy/:
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+# (or with docker-compose.npm.yml as the first file). Needs about 10 GB of free disk space while it builds.
+services:
+  app:
+    image: suntagma:local
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        WITH_LIBREOFFICE: ${WITH_LIBREOFFICE:-0}

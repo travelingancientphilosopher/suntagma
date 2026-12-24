@@ -32,6 +32,21 @@ program's own license text and a `SOURCES.txt` naming the exact versions and whe
 
 Not included, but used when installed: LaTeX (TeX Live or TinyTeX), LibreOffice, Vale, LanguageTool, Git.
 
+## In the server image (the web version)
+
+`deploy/Dockerfile` puts these into the Docker image. `/app/licenses/SOURCES.txt` in the image, written when it is built,
+names every program in it with its exact version and where its source code is. Each release has the same list attached.
+
+| What | License | Source code |
+|---|---|---|
+| Debian and its packages, among them Git, GNU make, TeX Live, latexmk and the fonts | each its own, many under the GNU GPL: `/usr/share/doc/<package>/copyright` in the image | <https://snapshot.debian.org>, which keeps every version |
+| Pandoc | GNU GPL, version 2 or later | <https://github.com/jgm/pandoc> |
+| Typst | Apache License 2.0 | <https://github.com/typst/typst> |
+| CPython | Python Software Foundation License | <https://www.python.org/downloads/source/> |
+| PyMuPDF and MuPDF, lxml, PyYAML, bibtexparser | as in the table above | as in the table above |
+
+`docker-compose.yml` also downloads Caddy (Apache License 2.0), from its makers.
+
 ## Offering the built app for download
 
 Pandoc and GNU make are under the GPL. A download of the built app (a GitHub release, for instance) should:
@@ -40,5 +55,7 @@ Pandoc and GNU make are under the GPL. A download of the built app (a GitHub rel
    along with the programs;
 2. offer the source code of those exact versions next to the download. The release workflow
    (`.github/workflows/desktop.yml`) attaches the source archives of pandoc and GNU make to every release for this;
+   For the server image, `.github/workflows/server-image.yml` attaches the list of sources and pandoc's source archive;
+   for Debian's packages the list points to Debian's own archive;
 3. point to this repository for Suntagma's own source, which also satisfies the AGPL for the web version (the app links
    to it in Help).
