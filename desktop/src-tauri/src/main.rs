@@ -303,6 +303,26 @@ fn wait_for(port: u16, secs: u64) -> bool {
     false
 }
 
+/// An AppImage's launcher points PYTHONHOME, LD_LIBRARY_PATH, XDG_DATA_DIRS and more at its own folder, for the
+/// window. The bundled Python does not start with that PYTHONHOME, and the system's programs (git, LaTeX, the
+/// browser) should not get the bundled libraries: give them these variables without the AppImage's entries.
+#[cfg(all(not(target_os = "macos"), not(windows)))]
+fn without_appimage(cmd: &mut Command) {
+    let Some(dir) = std::env::var("APPDIR").ok().filter(|d| !d.is_empty()) else { return };
+    for (name, value) in std::env::vars_os() {
+        let Some(value) = value.to_str() else { continue };
+        if name == "APPDIR" || name == "APPIMAGE" || !value.split(':').any(|p| p.starts_with(&dir)) {
+            continue;
+        }
+        let rest: Vec<&str> = value.split(':').filter(|p| !p.is_empty() && !p.starts_with(&dir)).collect();
+        if rest.is_empty() {
+            cmd.env_remove(&name);
+        } else {
+            cmd.env(&name, rest.join(":"));
+        }
+    }
+}
+
 fn start_server(app: &AppHandle) -> Server {
     let port = free_port();
     let dir = app_dir(app);
@@ -316,6 +336,8 @@ fn start_server(app: &AppHandle) -> Server {
         }
     }
     let mut cmd = Command::new(python(app));
+    #[cfg(all(not(target_os = "macos"), not(windows)))]
+    without_appimage(&mut cmd);
     cmd.arg(dir.join("server.py"))
         .args(["--port", &port.to_string(), "--no-browser"])
         .current_dir(&dir)
@@ -612,7 +634,11 @@ fn open_external(url: &str) {
         Command::new("rundll32").args(["url.dll,FileProtocolHandler", url]).spawn()
     };
     #[cfg(all(not(target_os = "macos"), not(windows)))]
-    let r = Command::new("xdg-open").arg(url).spawn();
+    let r = {
+        let mut cmd = Command::new("xdg-open");
+        without_appimage(&mut cmd);
+        cmd.arg(url).spawn()
+    };
     let _ = r;
 }
 

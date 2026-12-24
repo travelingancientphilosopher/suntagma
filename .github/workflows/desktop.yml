@@ -7,6 +7,8 @@
 # What comes out (Actions run page > Artifacts):
 #   windows-x64   Suntagma_<version>_x64-setup.exe   (installs for the current user, no administrator needed)
 #   linux-x64     Suntagma_<version>_amd64.deb and Suntagma_<version>_amd64.AppImage
+# Only the systems with `release: true` below are attached to a release. Windows is not one of them yet: the app writes
+# dates and line endings there that break it (see its "App tests" step).
 name: Desktop builds
 
 on:
@@ -29,9 +31,11 @@ jobs:
         include:
           - os: windows-latest
             name: windows-x64
+            release: false
           # the oldest supported Ubuntu, so the build runs on as many Linux systems as possible (glibc)
           - os: ubuntu-22.04
             name: linux-x64
+            release: true
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.name }}
     steps:
@@ -90,7 +94,12 @@ jobs:
         working-directory: desktop/src-tauri
         env:
           NO_STRIP: "true"   # linuxdeploy's strip does not know newer library sections (the bundled Python's)
-        run: npx --yes @tauri-apps/cli@^2 build
+          PATCHELF: ${{ github.workspace }}/packaging/patchelf-safe.sh   # Linux: it would break Typst otherwise
+        run: npx --yes @tauri-apps/cli@^2 build --verbose
+
+      - name: The programs inside the AppImage start
+        if: runner.os == 'Linux'
+        run: sh packaging/check_appimage.sh desktop/src-tauri/target/release/bundle/appimage/*.AppImage
 
       - uses: actions/upload-artifact@v4
         with:
@@ -102,7 +111,7 @@ jobs:
             desktop/src-tauri/target/release/bundle/appimage/*.AppImage
 
       - name: Source of the GPL programs inside (pandoc, GNU make)
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: matrix.release && startsWith(github.ref, 'refs/tags/v')
         run: |
           # the exact versions the app carries, from licenses/SOURCES.txt; the GPL asks that their source goes along
           mkdir -p gpl-sources
@@ -114,7 +123,7 @@ jobs:
           ls -l gpl-sources
 
       - name: Attach to the release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: matrix.release && startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: |

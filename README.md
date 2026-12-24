@@ -54,7 +54,7 @@ Suntagma comes in two versions:
 - **Mac:** an app with its own windows and menus. This is the main version.
 - **Web:** the same app in a browser, hosted on your own server.
 
-**Windows and Linux** should be possible, since the code is set up to build for them, but this is untested.
+**Linux** has a first build, for Ubuntu 22.04 and later and similar systems. It opens there, but has had little testing. **Windows** does not work properly yet.
 
 ### On a Mac
 

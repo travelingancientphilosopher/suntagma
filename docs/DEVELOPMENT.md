@@ -78,6 +78,6 @@ bash packaging/build_mac.sh
 
 This makes the app and a disk image in `dist/`, with Python, Pandoc, Typst and make inside. Git and LaTeX are not included.
 
-Windows and Linux builds are set up in `.github/workflows/desktop.yml`, but have not been run yet. Pushing a tag such as `v0.1.0` runs them and attaches the results to a GitHub release. The Mac disk image has to be added by hand.
+Windows and Linux builds are made by `.github/workflows/desktop.yml`. Pushing a tag such as `v0.1.0` runs them and attaches the Linux files to a GitHub release. The Windows installer is only kept on the run's page for now, because the app does not work properly on Windows yet (dates and line endings). The Mac disk image has to be added by hand.
 
 Before you offer a download, read the last section of [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md): some of the bundled programs require their source code to be offered with it.

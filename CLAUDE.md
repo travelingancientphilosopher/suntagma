@@ -553,3 +553,11 @@ rebuilt note.
   change it there too. It also shows what is missing from the image: Debian lacks some fonts and splits TeX Live (`texlive-fonts-recommended` holds the pzdr font hyperref asks for).
 - A new program in the image goes into `deploy/write_sources.py` (unless it is a Debian or Python package) and THIRD-PARTY-NOTICES.md.
 - `packaging/requirements.txt` keeps PyMuPDF below 2: later versions bring some 250 MB of machine-learning packages.
+
+## The Linux app (Dec 24)
+- The .deb and the AppImage hold the same files, but linuxdeploy rewrites the AppImage's: it stops at a module whose library is missing (so
+  `fetch_runtime.py` removes tkinter along with Tcl/Tk), and patchelf breaks statically linked programs (Typst), hence `packaging/patchelf-safe.sh`.
+- `packaging/check_appimage.sh` starts every program inside a built AppImage and makes a PDF; the workflow runs it. A new bundled program goes there too.
+- An AppImage's launcher sets PYTHONHOME, LD_LIBRARY_PATH and others for the window; `without_appimage` in main.rs takes them away from the server
+  and from the system's programs. Any new `Command` on Linux needs it.
+- Windows: not in releases (`release: false` in desktop.yml) until `strftime("%-d")`/`"%-I"` and CRLF line endings in written files are fixed.

@@ -36,6 +36,17 @@ deleted after 7 days without use, and any copy after 30.
 
 If a command answers "permission denied", put `sudo ` in front of it.
 
+**If Docker is there but `docker compose` is not** (it answers "unknown flag" or "is not a docker command"), add that part
+by itself. This leaves Docker and whatever already runs in it alone:
+
+```bash
+sudo mkdir -p /usr/local/lib/docker/cli-plugins
+sudo curl -fsSL "https://github.com/docker/compose/releases/download/v2.40.3/docker-compose-linux-$(uname -m)" \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose
+sudo chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+docker compose version
+```
+
 ## Set it up on a server of its own
 
 For a server on which no other website runs. If yours has Nginx Proxy Manager, go to
@@ -207,6 +218,7 @@ docker compose logs --tail 50 app
 
 | What you see | What to do |
 |---|---|
+| A command answers "unknown flag: --rm" or "unknown shorthand flag: 'd'" | `docker compose` is missing: see [Before you start](#before-you-start) |
 | The log says "No accounts yet" | Make your account (the `adduser` step), then `docker compose up -d` |
 | "forbidden" in the browser | `VE_DOMAIN` in `.env` is not exactly the address in the browser. Correct it, then `docker compose up -d` |
 | "502 Bad Gateway" | The app is not running, or is not in the proxy's network. Check `docker compose ps`, and `PROXY_NETWORK` in `.env` |

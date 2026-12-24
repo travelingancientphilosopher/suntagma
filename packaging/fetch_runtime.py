@@ -240,6 +240,10 @@ def main() -> None:
         for pat in ("libtcl*", "libtk*", "itcl*", "tcl*", "tk*", "thread*"):           # the window toolkit
             for p in (out / "python" / "lib").glob(pat):
                 shutil.rmtree(p) if p.is_dir() else p.unlink()
+        # ... and the Python side of it: linuxdeploy (the AppImage) stops at a module whose library is gone
+        for lib in (out / "python" / "lib").glob("python3.*"):
+            for p in (*lib.glob("lib-dynload/_tkinter*"), lib / "tkinter", lib / "idlelib", lib / "turtledemo", lib / "turtle.py"):
+                shutil.rmtree(p) if p.is_dir() else p.unlink(missing_ok=True)
         shutil.rmtree(out / "python" / "include", ignore_errors=True)
         shutil.rmtree(out / "python" / "share", ignore_errors=True)
     for pat in ("test", "tests", "idle_test", "__pycache__"):
